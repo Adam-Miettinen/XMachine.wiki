@@ -18,7 +18,7 @@ Written XML will no longer duplicate instances of `MyReferenceType` if they shar
 ```
 MyReferenceType obj = new MyReferenceType()
 {
-   Name = "ReferenceObject";
+   Name = "ReferenceObject"
 };
 MyReferenceType[] objects = new MyReferenceType[] { obj, obj, obj };
 
@@ -46,3 +46,4 @@ MyReferenceType[] objects = XDomain.Global.ReadElementsFrom<MyReferenceType>("My
 
 ## Contextual Objects
 
+XMachine also supports reading and writing with references to _contextual objects_, objects that exist in memory rather than in the XML document.
