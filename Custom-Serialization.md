@@ -18,7 +18,7 @@ XDomain.Global.Reflect<Point>().Texter(
     reader: text => 
         {
             string[] xy = text.Split(",");
-            return new Point(float.Parse(xy[0]), float.Parse(xy[1]));
+            return new Point(XmlTools.ReadFloat(xy[0]), XmlTools.ReadFloat(xy[1]));
         },
     writer: point => string.Concat(point.X, ",", point.Y));
 ```
