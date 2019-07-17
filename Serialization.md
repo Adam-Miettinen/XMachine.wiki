@@ -54,7 +54,10 @@ XComponents.Component<XAutoProperties>().PropertiesIncluded = PropertyAccess.Pro
 New properties can be added to an `XType<T>` by providing a name, get accessor and set accessor. For example, to record `MyType.Age` in terms of months as well as years:
 
 ```csharp
-XDomain.Global.Reflect<MyType>().AddProperty("AgeMonths", x => x.Age * 12, (x, val) => x.Age = val / 12);
+XDomain.Global.Reflect<MyType>().AddProperty(
+    name: "AgeMonths", 
+    get: x => x.Age * 12, 
+    set: (x, val) => x.Age = val / 12);
 ```
 
 ### Customizing Properties
@@ -89,9 +92,7 @@ Produces:
 </List.-String->
 ```
 
-You can customize the behaviour of a collection type using the `XCollection<,>` component. You can access this component using the extension method `Collection<TCollection, TItem>()` on an `XType<TCollection>`.
-
-To change the `XName` for collection elements from `li` to `item`:
+You can customize the behaviour of a collection type using the `XCollection<,>` component. This component is accessed via `XType<TCollection>.Collection<TCollection, TItem>()`. For example, to change the `XName` for collection elements from `li` to `item`:
 
 ```csharp
 XDomain.Global.Reflect<MyCollectionType>()
