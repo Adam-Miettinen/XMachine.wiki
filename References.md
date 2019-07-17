@@ -1,6 +1,8 @@
+## Identifiers
+
 Below is a simple example of how to write, then read, a type `MyReferenceType` to XML with object references enabled.
 
-```
+```csharp
 public class MyReferenceType
 {
     public string Name { get; set; }
@@ -9,13 +11,13 @@ public class MyReferenceType
 
 To enable references, provide XMachine with a delegate that instructs it how to write a `MyReferenceType` instance to a unique `string` value.
 
-```
+```csharp
 XComponents.AddIdentifier((MyReferenceType x) => x.Name);
 ```
 
 Written XML will no longer duplicate instances of `MyReferenceType` if they share the same `Name` property.
 
-```
+```csharp
 MyReferenceType obj = new MyReferenceType()
 {
    Name = "ReferenceObject"
@@ -27,7 +29,7 @@ XDomain.Global.WriteToElements(objects, "MyFile.xml");
 
 This produces XML of:
 
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <XML>
     <MyReferenceType>
@@ -40,7 +42,7 @@ This produces XML of:
 
 And the original collection of duplicate objects can be read back as so:
 
-```
+```csharp
 MyReferenceType[] objects = XDomain.Global.ReadElementsFrom<MyReferenceType>("MyFile.xml").ToArray();
 ```
 
