@@ -11,6 +11,7 @@ public class Book
 [XTypeRule]
 static void BookRule(XType<Book> xType)
 {
-    xType.Property(x => x.LastCheckout).WriteIf(x => x.LastCheckout > DateTime.Now.Subtract(TimeSpan.FromDays(7)));
+    xType.Property(x => x.LastCheckout).WriteIf(x => 
+        x.LastCheckout > DateTime.Now.Subtract(TimeSpan.FromDays(7)));
 }
 ```
