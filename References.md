@@ -43,7 +43,8 @@ This produces XML of:
 And the original collection of duplicate objects can be read back as so:
 
 ```csharp
-MyReferenceType[] objects = XDomain.Global.ReadElementsFrom<MyReferenceType>("MyFile.xml").ToArray();
+MyReferenceType[] objects = XDomain.Global
+    .ReadElementsFrom<MyReferenceType>("MyFile.xml").ToArray();
 ```
 
 ### Local Identifiers
