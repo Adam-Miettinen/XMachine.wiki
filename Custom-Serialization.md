@@ -22,3 +22,5 @@ XDomain.Global.Reflect<Point>().Texter(
         },
     writer: point => string.Concat(point.X, ",", point.Y));
 ```
+
+## XBuilder
