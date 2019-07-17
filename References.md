@@ -46,6 +46,20 @@ And the original collection of duplicate objects can be read back as so:
 MyReferenceType[] objects = XDomain.Global.ReadElementsFrom<MyReferenceType>("MyFile.xml").ToArray();
 ```
 
+### Local Identifiers
+
+An identifier registered with `XComponents.AddIdentifier` will be used by every `IXReader` and `IXWriter` in the application domain. To register an identifier for a single read or write operation, call:
+
+```csharp
+IXReader reader = XDomain.Global.GetReader();
+reader.AddIdentifier((MyReferenceType x) => x.Name);
+```
+
+```csharp
+IXWriter writer = XDomain.Global.GetWriter();
+writer.AddIdentifier((MyReferenceType x) => x.Name);
+```
+
 ## Contextual Objects
 
 XMachine also supports reading and writing with references to _contextual objects_, objects that exist in memory rather than in the XML document. You can provide contextual objects to `IXReader` and `IXWriter` before any read or write operation.
