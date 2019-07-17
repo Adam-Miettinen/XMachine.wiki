@@ -17,6 +17,8 @@ static void BookRule(XType<Book> xType)
 }
 ```
 
+Generic `XTypeRule` methods are supported, allowing you to apply the same behaviour to all types that derive from a base type. To make the above example work for all types that derive from `Book`, you would write:
+
 ```csharp
 [XTypeRule]
 static void DerivedBookRule<T>(XType<T> xType) where T : Book
