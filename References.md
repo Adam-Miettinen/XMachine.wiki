@@ -1,6 +1,6 @@
 ## Identifiers
 
-Below is a simple example of how to write, then read, a type `MyReferenceType` to XML with object references enabled.
+The user can enable object references for any type by providing XMachine with a delegate that gives each instance of that type a unique `string` ID. For a type `MyReferenceType`:
 
 ```csharp
 public class MyReferenceType
@@ -9,13 +9,13 @@ public class MyReferenceType
 }
 ```
 
-To enable references, provide XMachine with a delegate that instructs it how to write a `MyReferenceType` instance to a unique `string` value.
+You would call:
 
 ```csharp
 XComponents.AddIdentifier((MyReferenceType x) => x.Name);
 ```
 
-Written XML will no longer duplicate instances of `MyReferenceType` if they share the same `Name` property.
+Then XMachine will no longer write duplicate instances of `MyReferenceType` if they share the same `Name` property. Instead, only the string ID will be written to XML.
 
 ```csharp
 MyReferenceType obj = new MyReferenceType()
@@ -48,4 +48,26 @@ MyReferenceType[] objects = XDomain.Global.ReadElementsFrom<MyReferenceType>("My
 
 ## Contextual Objects
 
-XMachine also supports reading and writing with references to _contextual objects_, objects that exist in memory rather than in the XML document.
+XMachine also supports reading and writing with references to _contextual objects_, objects that exist in memory rather than in the XML document. You can provide contextual objects to `IXReader` and `IXWriter` before any read or write operation.
+
+When you write with contextual objects, any reference to a contextual object will be recorded as a reference ID instead of serializing the full object.
+
+```csharp
+IXWriter writer = XDomain.Global.GetWriter();
+foreach (MyReferenceType contextualObject in myContextualObjects)
+{
+    writer.Submit(contextualObject);
+}
+writer.WriteToElements(myObjectsToSerialize, "MyFile.xml");
+```
+
+You must then provide the same collection of contextual objects to the `IXReader` when you deserialize the objects.
+
+```csharp
+IXReader reader = XDomain.Global.GetReader();
+foreach (MyReferenceType contextualObject in myContextualObjects)
+{
+    reader.Submit(contextualObject);
+}
+IEnumerable<object> myDeserializedObjects = reader.ReadFromElements("MyFile.xml");
+```
