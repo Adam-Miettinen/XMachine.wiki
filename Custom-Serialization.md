@@ -14,7 +14,7 @@ public readonly struct Point
 ```
 
 ```csharp
-XDomain.Global.Reflect<MyType>().Texter(
+XDomain.Global.Reflect<Point>().Texter(
     reader: text => 
         {
             string[] xy = text.Split(",");
