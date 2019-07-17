@@ -9,7 +9,7 @@ public class MyReferenceType
 }
 ```
 
-You would call:
+You can enable references by calling:
 
 ```csharp
 XComponents.AddIdentifier((MyReferenceType x) => x.Name);
