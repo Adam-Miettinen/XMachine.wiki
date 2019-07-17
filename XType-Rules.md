@@ -11,8 +11,9 @@ public class Book
 [XTypeRule]
 static void BookRule(XType<Book> xType)
 {
+    TimeSpan week = TimeSpan.FromDays(7);
     xType.Property(x => x.LastCheckout).WriteIf(x => 
-        x.LastCheckout > DateTime.Now.Subtract(TimeSpan.FromDays(7)));
+        x.LastCheckout > DateTime.Now.Subtract(week));
 }
 ```
 
@@ -20,7 +21,8 @@ static void BookRule(XType<Book> xType)
 [XTypeRule]
 static void DerivedBookRule<T>(XType<T> xType) where T : Book
 {
+    TimeSpan week = TimeSpan.FromDays(7);
     xType.Property(x => x.LastCheckout).WriteIf(x => 
-        x.LastCheckout > DateTime.Now.Subtract(TimeSpan.FromDays(7)));
+        x.LastCheckout > DateTime.Now.Subtract(week));
 }
 ```
