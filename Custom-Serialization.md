@@ -22,7 +22,7 @@ XDomain.Global.Reflect<Point>().Texter(
     reader: text => 
         {
             string[] xy = text.Split(",");
-            return new Point(XmlTools.ReadFloat(xy[0]), XmlTools.ReadFloat(xy[1]));
+            return new Vector2F(XmlTools.ReadFloat(xy[0]), XmlTools.ReadFloat(xy[1]));
         },
     writer: point => string.Concat(point.X, ",", point.Y));
 ```
