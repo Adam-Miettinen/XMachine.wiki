@@ -51,7 +51,7 @@ public abstract class XBuilder<T>
 To help you program around that, both `IXReadOperation` and `ObjectBuilder<T>` let you schedule tasks for later completion. The following example illustrates this pattern. Suppose we have a simple `Tuple<T1>` singleton type with a single readonly property, `Item1`. An `XBuilder<Tuple<T1>>` might look like:
 
 ```csharp
-protected abstract void OnBuild(XType<Tuple<T1>> xType, IXReadOperation reader, 
+protected override void OnBuild(XType<Tuple<T1>> xType, IXReadOperation reader, 
     XElement element, ObjectBuilder<Tuple<T1>> objectBuilder)
 {
     // Ask that the sub-element Item1 be read as an object of type T1
@@ -69,7 +69,7 @@ protected abstract void OnBuild(XType<Tuple<T1>> xType, IXReadOperation reader,
 And for a more complicated example, consider `Tuple<T1,T2>`.
 
 ```csharp
-protected abstract void OnBuild(XType<Tuple<T1,T2>> xType, IXReadOperation reader, 
+protected override void OnBuild(XType<Tuple<T1,T2>> xType, IXReadOperation reader, 
     XElement element, ObjectBuilder<Tuple<T1,T2>> objectBuilder)
 {
     bool read1 = false, read2 = false;
