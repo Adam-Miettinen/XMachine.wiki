@@ -8,7 +8,7 @@ And to read that object back into memory:
 
 `MyType obj = XmlTools.ReadFrom<MyType>("MyFile.xml");`
 
-You don't need to provide the generic argument; it just performs the cast for you. This also works:
+You don't need to provide the generic argument; doing so just performs a cast. This also works:
 
 `MyType obj = (MyType)XmlTools.ReadFrom("MyFile.xml");`
 
