@@ -7,10 +7,6 @@
 
 ## Names
 
-## Constructors
-
-
-
 ## Properties
 
 The accessible properties of all objects will be automatically serialized and deserialized. For an object of type `MyType`:
