@@ -1,6 +1,6 @@
 ## XTexter
 
-For simple types, you can use an `XTexter` object to tell XMachine how to read and write them as strings. For example, suppose you have a simple 2D vector class:
+For simple types, you can use an `XTexter` object to tell XMachine how to read and write them as strings. For example, suppose you have a simple 2D vector type:
 
 ```csharp
 public readonly struct Vector2F
