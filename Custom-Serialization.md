@@ -62,7 +62,7 @@ The `writer` delegate is optional: if you pass nothing, the type's `ToString()` 
 
 ## XBuilder
 
-`XBuilder<T>` gives you full control over reading and writing objects with a pair of methods, `OnBuild` for reading and `OnWrite` for writing.
+`XBuilder<T>` gives you full control over reading and writing objects. It uses a pair of methods, `OnBuild` for reading and `OnWrite` for writing.
 
 ```csharp
 public abstract class XBuilder<T>
