@@ -28,8 +28,8 @@ Generic `XTypeRule` methods are supported, allowing you to apply the same behavi
 [XTypeRule]
 static void DerivedBookRule<T>(XType<T> xType) where T : Book
 {
-    TimeSpan week = TimeSpan.FromDays(7);
+    TimeSpan year = TimeSpan.FromDays(365);
     xType.Property(x => x.LastCheckout).WriteIf(x => 
-        x.LastCheckout > DateTime.Now.Subtract(week));
+        x.LastCheckout < DateTime.Now.Subtract(year));
 }
 ```
