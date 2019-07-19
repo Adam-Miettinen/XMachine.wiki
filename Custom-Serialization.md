@@ -91,7 +91,7 @@ protected override void OnBuild(XType<Tuple<T1>> xType, IXReadOperation reader,
         // This task is run once the read operation completes
         objectBuilder.Object = new Tuple(value);
 
-        // Return true if this task should be marked as complete, and false otherwise
+        // Return true to mark this task as complete
         return true;
     });
 }
