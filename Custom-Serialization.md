@@ -26,7 +26,7 @@ XProperty<Rect2F, float>
     w = rect.AddProperty("w", get: r => r.w),
     h = rect.AddProperty("h", get: r => r.h);
 
-rect.Properties().ConstructWith(x, y, w, h);
+rect.ConstructWith(x, y, w, h);
 ```
 
 ## XTexter
