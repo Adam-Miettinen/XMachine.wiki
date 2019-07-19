@@ -27,4 +27,6 @@ XDomain.Global.Reflect<Point>().Texter(
     writer: point => string.Concat(point.X, ",", point.Y));
 ```
 
+The `writer` delegate is optional: if you pass nothing, the type's `ToString()` method will be used.
+
 ## XBuilder
