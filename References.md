@@ -22,34 +22,33 @@ MyReferenceType obj = new MyReferenceType()
 {
    Name = "ReferenceObject"
 };
-MyReferenceType[] objects = new MyReferenceType[] { obj, obj, obj };
 
-XDomain.Global.WriteToElements(objects, "MyFile.xml");
+XmlTools.WriteToElements(new MyReferenceType[] { obj, obj, obj }, "MyFile.xml");
 ```
 
 This produces XML of:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
-<XML>
+<xml>
     <MyReferenceType>
         <Name>ReferenceObject</Name>
     </MyReferenceType>
     <MyReferenceType>ReferenceObject</MyReferenceType>
     <MyReferenceType>ReferenceObject</MyReferenceType>
-</XML>
+</xml>
 ```
 
-And the original collection of duplicate objects can be read back as so:
+And the original collection of duplicate objects can be read back by calling:
 
 ```csharp
-MyReferenceType[] objects = XDomain.Global
+MyReferenceType[] objects = XmlTools
     .ReadElementsFrom<MyReferenceType>("MyFile.xml").ToArray();
 ```
 
 ### Local Identifiers
 
-An identifier registered with `XComponents.AddIdentifier` will be used by every `IXReader` and `IXWriter` in the application domain. To register an identifier for a single read or write operation, call:
+An identifier registered with `XComponents.AddIdentifier` will be used by every `IXReader` and `IXWriter` and in every `XDomain`. To register an identifier for a single read or write operation, call:
 
 ```csharp
 IXReader reader = XDomain.Global.GetReader();
@@ -69,10 +68,7 @@ When you write with contextual objects, any reference to a contextual object wil
 
 ```csharp
 IXWriter writer = XDomain.Global.GetWriter();
-foreach (MyReferenceType contextualObject in myContextualObjects)
-{
-    writer.Submit(contextualObject);
-}
+writer.SubmitAll(myContextualObjects);
 writer.WriteToElements(myObjectsToSerialize, "MyFile.xml");
 ```
 
@@ -80,9 +76,6 @@ You must then provide the same collection of contextual objects to the `IXReader
 
 ```csharp
 IXReader reader = XDomain.Global.GetReader();
-foreach (MyReferenceType contextualObject in myContextualObjects)
-{
-    reader.Submit(contextualObject);
-}
+reader.Submit(myContextualObjects);
 IEnumerable<object> myDeserializedObjects = reader.ReadFromElements("MyFile.xml");
 ```
