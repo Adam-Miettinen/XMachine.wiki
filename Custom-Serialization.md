@@ -1,7 +1,9 @@
 ## XTexter
 
+For simple types, you can use an `XTexter` object to tell XMachine how to read and write them as strings. For example, suppose you have a simple 2D vector class:
+
 ```csharp
-public readonly struct Point
+public readonly struct Vector2F
 {
     public readonly float X, Y;
 
@@ -12,6 +14,8 @@ public readonly struct Point
     }
 }
 ```
+
+To enable serialization for this struct:
 
 ```csharp
 XDomain.Global.Reflect<Point>().Texter(
