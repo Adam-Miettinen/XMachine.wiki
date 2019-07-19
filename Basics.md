@@ -11,9 +11,3 @@ And to read that object back into memory:
 You don't need to provide the generic argument; doing so just performs a cast. This also works:
 
 `MyType obj = (MyType)XmlTools.ReadFrom("MyFile.xml");`
-
-## IXReader and IXWriter
-
-## File I/O
-
-XCollator
