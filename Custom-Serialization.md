@@ -79,7 +79,7 @@ public abstract class XBuilder<T>
 
 **Reading with XBuilder** is more complex because of the possibility of backward and circular references. These mean that objects you request that `IXReadOperation` deserialize might not be available right away.
 
-To help you program around that, both `IXReadOperation` and `ObjectBuilder<T>` let you schedule tasks for later completion. The following example illustrates this pattern. Suppose we have a simple `Tuple<T1>` singleton type with a single readonly property, `Item1`. An `XBuilder<Tuple<T1>>` might look like:
+To help you program around that, both `IXReadOperation` and `ObjectBuilder<T>` let you schedule tasks for later completion. The following example illustrates this pattern. Suppose we have a `Tuple<T1>` singleton type with a single readonly property, `Item1`. An `XBuilder<Tuple<T1>>` might look like:
 
 ```csharp
 protected override void OnBuild(XType<Tuple<T1>> xType, IXReadOperation reader, 
