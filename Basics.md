@@ -1,10 +1,16 @@
+Most of the features of XMachine can be accessed through the static methods available in `XmlTools`.
+
 To write an object of type `MyType` to `MyFile.xml`.
 
-`XDomain.Global.WriteTo(new MyType(), "MyFile.xml");`
+`XmlTools.WriteTo(new MyType(), "MyFile.xml");`
 
-To read that object back into memory:
+And to read that object back into memory:
 
-`MyType obj = XDomain.Global.ReadFrom<MyType>("MyFile.xml");`
+`MyType obj = XmlTools.ReadFrom<MyType>("MyFile.xml");`
+
+You don't need to provide the generic argument; it just performs the cast for you. This also works:
+
+`MyType obj = (MyType)XmlTools.ReadFrom("MyFile.xml");`
 
 ## IXReader and IXWriter
 
