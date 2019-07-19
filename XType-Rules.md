@@ -16,7 +16,7 @@ static void BookRule(XType<Book> xType)
     // Don't write LastCheckout to XML if it was more than a week ago
     TimeSpan week = TimeSpan.FromDays(7);
     xType.Property(x => x.LastCheckout).WriteIf(x => 
-        x.LastCheckout > DateTime.Now.Subtract(week));
+        x.LastCheckout < DateTime.Now.Subtract(week));
 }
 ```
 
