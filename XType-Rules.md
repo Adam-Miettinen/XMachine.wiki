@@ -11,7 +11,7 @@ public class Book
 
 ```csharp
 [XTypeRule]
-static void BookRule(XType<Book> xType)
+public static void BookRule(XType<Book> xType)
 {
     // Don't write LastCheckout to XML if it was more than a year ago
     TimeSpan year = TimeSpan.FromDays(365);
@@ -26,10 +26,22 @@ Generic `XTypeRule` methods are supported, allowing you to apply the same behavi
 
 ```csharp
 [XTypeRule]
-static void DerivedBookRule<T>(XType<T> xType) where T : Book
+public static void DerivedBookRule<T>(XType<T> xType) where T : Book
 {
     TimeSpan year = TimeSpan.FromDays(365);
     xType.Property(x => x.LastCheckout).WriteIf(x => 
         x.LastCheckout < DateTime.Now.Subtract(year));
 }
+```
+
+Methods with complex generic signatures might not be recognized properly, but at least the following signatures are supported:
+
+```csharp
+[XTypeRule]
+public static void Rule<T>(XType<T> xType) where T : MyClass, IMyInterface
+```
+
+```csharp
+[XTypeRule]
+public static void Rule<T,V>(XType<MyGenericType<T,V>> xType)
 ```
