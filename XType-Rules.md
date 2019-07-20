@@ -15,7 +15,7 @@ public static void BookRule(XType<Book> xType)
 {
     // Don't write LastCheckout to XML if it was more than a year ago
     TimeSpan year = TimeSpan.FromDays(365);
-    xType.Property(x => x.LastCheckout).WriteIf(x => 
+    xType.Property(x => x.LastCheckout).WriteIf = x => 
         x.LastCheckout < DateTime.Now.Subtract(year));
 }
 ```
@@ -29,7 +29,7 @@ Generic `XTypeRule` methods are supported, allowing you to apply the same behavi
 public static void DerivedBookRule<T>(XType<T> xType) where T : Book
 {
     TimeSpan year = TimeSpan.FromDays(365);
-    xType.Property(x => x.LastCheckout).WriteIf(x => 
+    xType.Property(x => x.LastCheckout).WriteIf = x => 
         x.LastCheckout < DateTime.Now.Subtract(year));
 }
 ```
