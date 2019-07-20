@@ -21,22 +21,25 @@ public class MyType
 ```
 
 ```csharp
-XElement xml = XDomain.Global.Write(new MyType
+XmlTools.WriteTo(new MyType
 {
     Name = "MyName",
     Age = 13.5,
     Description = "MyName is 13.5"
-});
+},
+"MyFile.xml");
 ```
 
 ```xml
-<MyType>
-    <Name>MyName</Name>
-    <Age>13.5</Age>
-    <Description>
-        <String>MyName is 13.5</String>
-    </Description>
-</MyType>
+<xml>
+    <MyType>
+        <Name>MyName</Name>
+        <Age>13.5</Age>
+        <Description>
+            <String>MyName is 13.5</String>
+        </Description>
+    </MyType>
+</xml>
 ```
 
 By default, only properties with public get and set methods are recognized by XMachine, but you can customize this behaviour via the `XAutoProperties` component. For example, to include all properties that have a public, protected internal or protected set accessor:
@@ -58,7 +61,7 @@ XDomain.Global.Reflect<MyType>().AddProperty(
 
 ### Customizing Properties
 
-You can customize individual types and individual properties through the `XProperties<T>` component on `XType<T>`, accessible via the `XType<T>.Properties()` extension method. For example, to hide the property `MyType.Age` from the serializer, call:
+You can customize individual types and properties through the `XProperties<T>` component on `XType<T>`, accessible via the `XType<T>.Properties()` extension method. For example, to hide the property `MyType.Age` from the serializer, call:
 
 ```csharp
 XDomain.Global.Reflect<MyType>().Properties().Remove(x => x.Age);
@@ -67,10 +70,10 @@ XDomain.Global.Reflect<MyType>().Properties().Remove(x => x.Age);
 Each property is represented by an `XProperty<T, TProperty>` object that can be accessed via `XType<T>.Property(Expression<Func<T, TProperty>>)`. This object exposes a pair of predicates that let you add conditions on when the property should be read or written. For example, to censor the `MyType.Name` property when `MyType.Age < 18`, you would call:
 
 ```csharp
-XDomain.Global.Reflect<MyType>().Property(x => x.Name).WriteIf(x => x.Age >= 18);
+XDomain.Global.Reflect<MyType>().Property(x => x.Name).WriteIf = (x) => x.Age >= 18;
 ```
 
-You can change whether properties are written as elements (the default), attributes, or inner element text either by using the traditional `[XmlAttribute]` and `[XmlText]` attributes, or by altering `XProperty` objects.
+You can change whether properties are written as elements (the default), attributes, or inner element text either by using the traditional `[XmlAttribute]` and `[XmlText]` attributes, or by using the `WriteAsAttribute()` and `WriteAsText()` methods.
 
 ```csharp
 XDomain.Global.Reflect<MyType>().Property(x => x.Name).WriteAsAttribute();
