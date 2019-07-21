@@ -51,13 +51,11 @@ MyReferenceType[] objects = XmlTools
 An identifier registered with `XComponents.AddIdentifier` will be used by every `IXReader` and `IXWriter` and in every `XDomain`. To register an identifier for a single read or write operation, call:
 
 ```csharp
-IXReader reader = XDomain.Global.GetReader();
-reader.AddIdentifier((MyReferenceType x) => x.Name);
+IXReader reader = XmlTools.ReadWith((MyReferenceType x) => x.Name);
 ```
 
 ```csharp
-IXWriter writer = XDomain.Global.GetWriter();
-writer.AddIdentifier((MyReferenceType x) => x.Name);
+IXWriter writer = XmlTools.WriteWith((MyReferenceType x) => x.Name);
 ```
 
 ## Contextual Objects
@@ -67,15 +65,14 @@ XMachine also supports reading and writing with references to _contextual object
 When you write with contextual objects, any reference to a contextual object will be recorded as a reference ID instead of serializing the full object.
 
 ```csharp
-IXWriter writer = XDomain.Global.GetWriter();
-writer.SubmitAll(myContextualObjects);
-writer.WriteToElements(myObjectsToSerialize, "MyFile.xml");
+XmlTools.WriteWith((MyReferenceType x) => x.Name, myContextualObjects)
+    .WriteToElements(myObjectsToSerialize, "MyFile.xml");
 ```
 
-You must then provide the same collection of contextual objects to the `IXReader` when you deserialize the objects.
+You must then provide the same collection when you deserialize the objects.
 
 ```csharp
-IXReader reader = XDomain.Global.GetReader();
-reader.Submit(myContextualObjects);
-IEnumerable<object> myDeserializedObjects = reader.ReadFromElements("MyFile.xml");
+IEnumerable<object> myDeserializedObjects = XmlTools
+    .ReadWith((MyReferenceType x) => x.Name, myContextualObjects)
+    .ReadFromElements("MyFile.xml");
 ```
