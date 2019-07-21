@@ -31,18 +31,16 @@ XmlTools.WriteTo(new MyType
 ```
 
 ```xml
-<xml>
-    <MyType>
-        <Name>MyName</Name>
-        <Age>13.5</Age>
-        <Description>
-            <String>MyName is 13.5</String>
-        </Description>
-    </MyType>
-</xml>
+<MyType>
+    <Name>MyName</Name>
+    <Age>13.5</Age>
+    <Description>
+        <String>MyName is 13.5</String>
+    </Description>
+</MyType>
 ```
 
-By default, only properties with public get and set methods are recognized by XMachine, but you can customize this behaviour via the `XAutoProperties` component. For example, to include all properties that have a public, protected internal or protected set accessor:
+By default, only properties with public get and set methods are recognized by XMachine, but you can customize this behaviour via the `XAutoProperties` component. For example, to include all properties that have a public get accessor and a public, protected internal or protected set accessor:
 
 ```csharp
 XComponents.Component<XAutoProperties>().PropertiesIncluded = PropertyAccess.ProtectedSet;
@@ -50,7 +48,7 @@ XComponents.Component<XAutoProperties>().PropertiesIncluded = PropertyAccess.Pro
 
 ### Adding Properties
 
-New properties can be added to an `XType<T>` by providing a name, get accessor and set accessor. For example, to record `MyType.Age` in terms of months as well as years:
+New properties can be added to an `XType<T>` by providing a name, get accessor and set accessor. For example, to record `MyType.Age` in months as well as years:
 
 ```csharp
 XDomain.Global.Reflect<MyType>().AddProperty(
@@ -67,13 +65,13 @@ You can customize individual types and properties through the `XProperties<T>` c
 XDomain.Global.Reflect<MyType>().Properties().Remove(x => x.Age);
 ```
 
-Each property is represented by an `XProperty<T, TProperty>` object that can be accessed via `XType<T>.Property(Expression<Func<T, TProperty>>)`. This object exposes a pair of predicates that let you add conditions on when the property should be read or written. For example, to censor the `MyType.Name` property when `MyType.Age < 18`, you would call:
+Each property is represented by an `XProperty<T, TProperty>` object that can be accessed via `XType<T>.Property(Expression<Func<T, TProperty>>)`. This object exposes a predicate that let you add conditions on when the property should be written. For example, to censor the `MyType.Name` property when `MyType.Age < 18`, you would call:
 
 ```csharp
 XDomain.Global.Reflect<MyType>().Property(x => x.Name).WriteIf = (x) => x.Age >= 18;
 ```
 
-You can change whether properties are written as elements (the default), attributes, or inner element text either by using the traditional `[XmlAttribute]` and `[XmlText]` attributes, or by using the `WriteAsAttribute()` and `WriteAsText()` methods.
+You can change whether properties are written as elements (the default), attributes, or inner element text either by using the traditional `[XmlAttribute]` and `[XmlText]` attributes, or by calling the `WriteAsAttribute()` and `WriteAsText()` methods.
 
 ```csharp
 XDomain.Global.Reflect<MyType>().Property(x => x.Name).WriteAsAttribute();
