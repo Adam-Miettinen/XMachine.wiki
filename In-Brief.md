@@ -24,6 +24,6 @@ Behind the scenes, all of these static methods are making calls to an instance o
 
 In most situations, unless you want to serialize the same objects in very different ways, you can make do with a single instance of `XDomain`. A global instance can be accessed at `XDomain.Global` and is initialized the first time you access one of XMachine's methods.
 
-## XTypes
+## XType<T>
 
 ## XWriter and XReader
