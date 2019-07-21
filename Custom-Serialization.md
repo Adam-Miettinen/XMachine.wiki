@@ -49,13 +49,13 @@ public readonly struct Vector2F
 To enable serialization for this struct:
 
 ```csharp
-XDomain.Global.Reflect<Point>().Texter(
+XDomain.Global.Reflect<Vector2F>().Texter(
     reader: text => 
         {
             string[] xy = text.Split(",");
             return new Vector2F(XmlTools.ReadFloat(xy[0]), XmlTools.ReadFloat(xy[1]));
         },
-    writer: point => string.Concat(point.X, ",", point.Y));
+    writer: obj => string.Concat(obj.X, ",", obj.Y));
 ```
 
 The `writer` delegate is optional: if you pass nothing, the type's `ToString()` method will be used.
