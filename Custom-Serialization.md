@@ -1,7 +1,6 @@
-
 ### Components
 
-When you register an `XTexter<T>` or `XBuilder<T>` through one of the provided extension methods, the automatic constructor for the `XType<T>` will be automatically disabled. However, other `XTypeComponent<T>` objects will continue to function. To disable these, call:
+When you register an `XTexter<T>` or `XBuilder<T>` through one of the provided extension methods, the automatic constructor for the `XType<T>` will be automatically disabled. However, other `XTypeComponent<T>` objects (such as the components that read properties and collection items) will continue to function. To disable all components, call:
 
 ```csharp
 XDomain.Reflect<MyType>().Components().Disable();
