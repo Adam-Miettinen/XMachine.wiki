@@ -26,10 +26,10 @@ Produces an XML file of:
         <li>Two</li>
     </List.-String->
 
-    <Array1.Int32>
+    <Array1.-Int32->
         <li>1</li>
         <li>2</li>
-    </Array1.Int32>
+    </Array1.-Int32->
 
     <Dictionary.-String_Int32->
         <li>
