@@ -4,4 +4,4 @@ Can reuse XReaders/XWriters, but this will persist objects written/read as refer
 
 ## Threading
 
-XDomain is thread safe,  but each reader/writer is not. 
+XDomain is thread safe,  but each XReader / XWriter is not.
