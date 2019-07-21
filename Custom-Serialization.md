@@ -8,7 +8,7 @@ XDomain.Reflect<MyType>().Components().Disable();
 
 ## XTexter
 
-For simple types, you can use an `XTexter` object to tell XMachine how to read and write them as strings. For example, suppose you have a simple 2D vector type:
+For simple types, you can use an `XTexter` object to tell XMachine how to read and write them as strings. For example, take a simple 2D vector struct:
 
 ```csharp
 public readonly struct Vector2F
@@ -109,3 +109,5 @@ protected override void OnBuild(XType<Tuple<T1,T2>> xType, IXReadOperation reade
     });
 }
 ```
+
+Incidentally, this code is only here as an example: XMachine supports automatic Tuple (de)serialization.
