@@ -46,7 +46,7 @@ public static void Rule<T>(XType<T> xType) where T : MyClass, IMyInterface
 public static void Rule<T,V>(XType<MyGenericType<T,V>> xType)
 ```
 
-### Runtime rules
+## Runtime rules
 
 You can also add `XTypeRule` methods at runtime. Add these rules as early as possible, before any types have been reflect in the `XDomain`, because rules will apply only to `XType<T>` objects generated after the rule has been registered.
 
