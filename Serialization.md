@@ -21,7 +21,6 @@ You can also pass a constructor delegate to an `XType<T>` through the `XConstruc
 XDomain.Global.Reflect<MyType>().Constructor(() => new MyType("anArgument", 42));
 ```
 
-If you want to use constructors with parameters, see [Custom Serialization].
 
 ## Properties
 
