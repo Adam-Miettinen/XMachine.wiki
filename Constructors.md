@@ -38,3 +38,7 @@ XProperty<Rect2F, float>
 
 rect.ConstructWith(x, y, w, h);
 ```
+
+### Circular references
+
+Normally, XMachine can handle circular references. An object `a` may reference `b`, and `b` may reference `a`, and both `a` and `b` can be serialized as references. However, constructors with parameters create an exception to this rule. If `a` references `b` as one of its constructor parameters, and `b` references `a` in one of its constructor parameters, neither `a` nor `b` can be constructed until the other has been constructed. In this case, a circular reference will make it impossible to deserialize `a` and `b`.
