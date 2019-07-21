@@ -12,10 +12,10 @@ public class MyReferenceType
 You can enable references by calling:
 
 ```csharp
-XComponents.AddIdentifier((MyReferenceType x) => x.Name);
+XComponents.Identify((MyReferenceType x) => x.Name);
 ```
 
-Then XMachine will no longer write duplicate instances of `MyReferenceType` if they share the same `Name` property. Instead, only the string ID will be written to XML.
+Then, XMachine will no longer write duplicate instances of `MyReferenceType` if they have the same ID, and IDs will be assigned from the `Name` property.
 
 ```csharp
 MyReferenceType obj = new MyReferenceType()
@@ -39,23 +39,19 @@ This produces XML of:
 </xml>
 ```
 
-And the original collection of duplicate objects can be read back by calling:
-
-```csharp
-MyReferenceType[] objects = XmlTools
-    .ReadElementsFrom<MyReferenceType>("MyFile.xml").ToArray();
-```
-
 ### Local Identifiers
 
-An identifier registered with `XComponents.AddIdentifier` will be used by every `IXReader` and `IXWriter` and in every `XDomain`. To register an identifier for a single read or write operation, call:
+An identifier registered with `XComponents.Identify` will be used by every `IXReader` and `IXWriter` in every `XDomain`. To register an identifier for a single read or write operation, use the `ReadWith` and `WriteWith` extension methods:
 
 ```csharp
-IXReader reader = XmlTools.ReadWith((MyReferenceType x) => x.Name);
+XmlTools.WriteWith((MyReferenceType x) => x.Name)
+    .WriteToElements(objectsToSerialize, "MyFile.xml");
 ```
 
 ```csharp
-IXWriter writer = XmlTools.WriteWith((MyReferenceType x) => x.Name);
+IEnumerable<object> deserializedObjects = XmlTools
+    .ReadWith((MyReferenceType x) => x.Name)
+    .ReadElementsFrom("MyFile.xml");
 ```
 
 ## Contextual Objects
@@ -66,13 +62,13 @@ When you write with contextual objects, any reference to a contextual object wil
 
 ```csharp
 XmlTools.WriteWith((MyReferenceType x) => x.Name, myContextualObjects)
-    .WriteToElements(myObjectsToSerialize, "MyFile.xml");
+    .WriteToElements(objectsToSerialize, "MyFile.xml");
 ```
 
 You must then provide the same collection when you deserialize the objects.
 
 ```csharp
-IEnumerable<object> myDeserializedObjects = XmlTools
+IEnumerable<object> deserializedObjects = XmlTools
     .ReadWith((MyReferenceType x) => x.Name, myContextualObjects)
     .ReadFromElements("MyFile.xml");
 ```
