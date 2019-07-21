@@ -1,27 +1,3 @@
-# Contents
-* [Names](#Names)
-* [Constructors](#Constructors)
-* [Properties](#Properties)
-* [Collections](#Collections)
-* [Special Types](#Special-Types)
-
-## Names
-
-## Constructors
-
-By default, XMachine will use only a public parameterless constructor to instantiate objects read from XML. This restriction is customizable through the `XAutoConstructors` component. For example, to allow public, protected internal and internal constructors:
-
-```csharp
-XComponents.Component<XAutoConstructors>().AccessIncluded = ConstructorAccess.Internal;
-```
-
-You can also pass a constructor delegate to an `XType<T>` through the `XConstructor` component.
-
-```csharp
-XDomain.Global.Reflect<MyType>().Constructor(() => new MyType("anArgument", 42));
-```
-
-
 ## Properties
 
 The accessible properties of all objects will be automatically serialized and deserialized. For an object of type `MyType`:
