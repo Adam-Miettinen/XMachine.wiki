@@ -1,9 +1,9 @@
 XMachine automatically supports serialization and deserialization for the following collection types:
 
 * Arrays
-* ICollection<T> (including IDictionary<T>)
-* IList
-* IDictionary
+* `ICollection<T>` (including `IDictionary<T>`)
+* `IList`
+* `IDictionary`
 
 By default, collection items are written as nested sub-elements, e.g. `<li>CollectionItem</li>`. For example, the following code:
 
