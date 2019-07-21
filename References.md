@@ -41,7 +41,7 @@ This produces XML of:
 
 ### Local Identifiers
 
-An identifier registered with `XComponents.Identify` will be used by every `IXReader` and `IXWriter` in every `XDomain`. To register an identifier for a single read or write operation, use the `ReadWith` and `WriteWith` extension methods:
+An identifier registered with `XComponents.Identify` will be used by every `XReader` and `XWriter` in every `XDomain`. To register an identifier for a single read or write operation, use the `ReadWith` and `WriteWith` extension methods:
 
 ```csharp
 XmlTools.WriteWith((MyReferenceType x) => x.Name)
@@ -56,7 +56,7 @@ IEnumerable<object> deserializedObjects = XmlTools
 
 ## Contextual Objects
 
-XMachine also supports reading and writing with references to _contextual objects_, objects that exist in memory rather than in the XML document. You can provide contextual objects to `IXReader` and `IXWriter` before any read or write operation.
+XMachine also supports reading and writing with references to _contextual objects_, objects that exist in memory rather than in the XML document. You can provide contextual objects to `XReader` and `XWriter` before any read or write operation.
 
 When you write with contextual objects, any reference to a contextual object will be recorded as a reference ID instead of serializing the full object.
 
