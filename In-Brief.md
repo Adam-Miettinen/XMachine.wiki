@@ -26,4 +26,4 @@ In most situations, unless you want to serialize the same objects in very differ
 
 ## XTypes
 
-## IXWriter and IXReader
+## XWriter and XReader
