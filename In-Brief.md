@@ -1,6 +1,4 @@
-Most of the features of XMachine can be accessed through the static methods available in `XmlTools`.
-
-To write an object of type `MyType` to `MyFile.xml`.
+Most of the features of XMachine can be accessed through the static methods available in `XmlTools`. For example, to write an object of type `MyType` to `MyFile.xml`.
 
 ```csharp
 XmlTools.WriteTo(new MyType(), "MyFile.xml");
