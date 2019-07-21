@@ -4,7 +4,7 @@ By default, XMachine will use only a public parameterless constructor to instant
 XComponents.Component<XAutoConstructors>().AccessIncluded = ConstructorAccess.Internal;
 ```
 
-You can also pass a constructor delegate to an `XType<T>` through the `XConstructor` component.
+You can also use a delegate of type `Func<T>` to construct objects of type `T`. The delegate is passed to an `XType<T>` through the `XConstructor` component.
 
 ```csharp
 XDomain.Global.Reflect<MyType>().Constructor(() => new MyType("anArgument", 42));
