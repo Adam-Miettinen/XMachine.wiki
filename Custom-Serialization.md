@@ -110,4 +110,4 @@ protected override void OnBuild(XType<Tuple<T1,T2>> xType, IXReadOperation reade
 }
 ```
 
-Incidentally, this code is only here as an example: XMachine supports automatic Tuple (de)serialization.
+Incidentally, this code is only here as an example: XMachine supports automatic Tuple serialization.
