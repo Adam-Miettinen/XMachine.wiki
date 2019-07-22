@@ -56,14 +56,18 @@ You can customize individual types and properties through the `XProperties<T>` c
 XDomain.Global.Reflect<MyType>().Properties().Remove(x => x.Age);
 ```
 
-Each property is represented by an `XProperty<T, TProperty>` object that can be accessed via `XType<T>.Property(Expression<Func<T, TProperty>>)`. This object can be customized as well. For example, to censor the `MyType.Name` property when `MyType.Age < 18`, you can use the `Predicate<T> WriteIf` property:
+Each property is represented by an `XProperty<T, TProperty>` object that can be accessed via `XType<T>.Property(Expression<Func<T, TProperty>>)`. This object can be customized.
+
+For example, to censor the `MyType.Name` property when `MyType.Age < 18`, you can use the `WriteIf` property, which accepts a `Predicate<T>`.
 
 ```csharp
 XDomain.Global.Reflect<MyType>().Property(x => x.Name).WriteIf = (x) => x.Age >= 18;
 ```
 
-You can change whether properties are written as elements (the default), attributes, or inner element text either by using the traditional `[XmlAttribute]` and `[XmlText]` attributes, or by calling the `WriteAsAttribute()` and `WriteAsText()` methods.
+The `WriteAs` property lets you change whether properties are written as elements (the default), attributes, or inner element text either. (XMachine also supports the traditional `[XmlAttribute]` and `[XmlText]` attributes.)
 
 ```csharp
+XDomain.Global.Reflect<MyType>().Property(x => x.Name).WriteAs = PropertyWriteMode.Attribute;
+// Or:
 XDomain.Global.Reflect<MyType>().Property(x => x.Name).WriteAsAttribute();
 ```
