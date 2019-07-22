@@ -1,13 +1,15 @@
-XMachine automatically supports serialization and deserialization for arrays of any rank, and for a variety of types that implement `IEnumerable`. All types in `System.Collections.Generic`, and most types in `System.Collections`, are supported. Specifically, a type is supported if it inherits from:
+XMachine automatically supports serialization and deserialization for arrays of any rank, and for a variety of types that implement `IEnumerable`. A type is supported if it inherits from:
 
 * `IDictionary<TKey, TValue>`
 * `IDictionary`
-* `ICollection<T>`, where `void Add(T item)` is working as intended
+* `ICollection<T>`, where `void Add(T item)` is working
 * `IList`
 * `Queue<T>`
 * `Stack<T>`
 
-Serialization for readonly collections is a pending feature.
+Pending collection features:
+* Readonly collections
+* Serialization of IEqualityComparer objects and other important properties supplied at construction
 
 By default, collection items are read and written as nested sub-elements, e.g. `<li>CollectionItem</li>`. For example, the following code:
 
