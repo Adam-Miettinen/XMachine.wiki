@@ -61,3 +61,5 @@ The automatic recognition of constructors with parameters is a pending feature.
 Normally, XMachine can handle circular references. An object `a` may reference `b`, and `b` may reference `a`, and both `a` and `b` can be serialized and deserialized as reference types.
 
 However, constructors with parameters create an exception to this rule. If `a` references `b` as one of its constructor parameters, and `b` references `a` as one of its constructor parameters, neither `a` nor `b` can be constructed until the other has been constructed. In this case, a circular reference will make it impossible to deserialize `a` and `b`.
+
+A cautious best practice is to only use constructor parameters for simple types, objects that do not themselves contain reference-type objects.
