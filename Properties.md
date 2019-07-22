@@ -73,4 +73,4 @@ XDomain.Global.Reflect<MyType>().Property(x => x.Name).WriteAs =
 XDomain.Global.Reflect<MyType>().Property(x => x.Name).WriteAsAttribute();
 ```
 
-XMachine will automatically set the `WriteAs` property to attribute or text if it encounters the `[XmlAttribute]` or `[XmlText]` attributes.
+XMachine will automatically adjust the `WriteAs` property if it encounters the `[XmlAttribute]` or `[XmlText]` attributes.
