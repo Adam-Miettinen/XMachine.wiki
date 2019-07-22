@@ -1,4 +1,4 @@
-The `[XTypeRule]` attribute lets you mark public static methods to be called whenever `XType<T>` objects are created and where `T` satisfies certain conditions.
+The `[XTypeRule]` attribute lets you mark public static methods to be called whenever `XType<T>` objects are created.
 
 ```csharp
 public class Book
