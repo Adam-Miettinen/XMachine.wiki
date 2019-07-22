@@ -36,7 +36,7 @@ In most situations, unless you want to serialize the same objects in very differ
 
 An `XType<T>` is an object that describes how to serialize an object of type `T`. You can obtain an `XType<T>` object by calling `Reflect<T>()` on an instance of `XDomain`. Each instance of `XType<T>` uniquely describes the type `T` within the `XDomain` to which it belongs; if two `XType<T>` objects have the same `T` and the same `Domain` property, they are the same instance.
 
-Once reflected, the `XType<T>` is [assigned an element name](Types and Names) accessible by its readonly `Name` property. That name will also be unique within its `XDomain`.
+Once reflected, the `XType<T>` is [assigned an element name](Types-and-Names) accessible by its readonly `Name` property. That name will also be unique within its `XDomain`.
 
 The rest of the functionality of `XType<T>` is contained in components. These are accessible directly through `XType<T>.Component<ComponentType>()` or through a number of useful extension methods described elsewhere.
 
