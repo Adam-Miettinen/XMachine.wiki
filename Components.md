@@ -12,8 +12,6 @@ An `XTypeComponent<T>` performs special read/write tasks for objects of type `T`
 ```csharp
 public abstract class XTypeComponent<T> : IXComponent
 {
-    public bool Enabled { get; set; } = true;
-
     protected virtual void OnInitialized(XType<T> xType) {}
 
     protected virtual bool OnRead(XType<T> xType, IXReadOperation reader, 
@@ -41,7 +39,46 @@ The `OnWrite` methods are straightforward: they are called when the user or anot
 
 ## XReaderComponent
 
+The `XReaderComponent` class plugs into an instance of `XReader` to extend its functionality. The only example of this kind of component in vanilla XMachine is `XIdentifierReader`, a class that handles reading with references.
+
+```csharp
+public abstract class XReaderComponent : IXComponent
+{
+    protected virtual bool OnRead(IXReadOperation reader, XElement element, 
+        Type expectedType, Func<object, bool> assign, out Func<bool> task) {}
+
+    protected virtual bool OnRead(IXReadOperation reader, XAttribute attribute, 
+        Type expectedType, Func<object, bool> assign, out Func<bool> task)
+    {
+        task = null;
+        return false;
+    }
+
+    protected virtual void OnSubmit(IXReadOperation reader, object obj, 
+        out Func<bool> task) => task = null;
+}
+```
+
+The `OnRead` methods are called early in the process of reading from an `XElement` or `XAttribute`, before any `XTypeComponent<T>` methods are called. If an `OnRead` method returns true, the out parameter is added to the `XReader`'s queue of tasks and all further processing of the current XML object stops.
+
+The `OnSubmit` method is called whenever an object is submitted to the `XReader`. This can occur before reading starts, if the user submits contextual objects, or it can happen as objects read from XML are constructed.
+
 ## XWriterComponent
+
+The `XWriterComponent` is very similar to `XReaderComponent`. Its `OnWrite` methods will be called early on in the writing process, and its `OnSubmit` method will be called when a contextual object is submitted or after an object has been written to XML. 
+
+```csharp
+public abstract class XWriterComponent : IXComponent
+{
+    protected virtual bool OnWrite(IXWriteOperation writer, object obj, 
+        XElement element) => false;
+
+    protected virtual bool OnWrite(IXWriteOperation writer, object obj, 
+        XAttribute attribute) => false;
+
+    protected virtual void OnSubmit(IXWriteOperation writer, object obj) { }
+}
+```
 
 ## XMachineComponent
 
@@ -50,8 +87,6 @@ The `XMachineComponent` class is registered statically and affects all `XMachine
 ```csharp
 public abstract class XMachineComponent : IXComponent
 {
-    public bool Enabled { get; set; } = true;
-
     protected virtual void OnInspectType(Type type) {}
 
     protected virtual void OnCreateDomain(XDomain domain) {}
