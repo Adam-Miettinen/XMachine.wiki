@@ -1,3 +1,5 @@
+For `XMachine` users with questions about performance, I have the following recommendations:
+
 ## XDomain
 
 The biggest source of overhead in XMachine is the `XDomain` object, which stores (via `XNamer`) a mapping between `XName` objects and `Type` objects, plus a mapping between `Type` objects and `XType<T>` objects, the latter of which may contain several components each.
