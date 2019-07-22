@@ -16,20 +16,20 @@ public abstract class XTypeComponent<TType> : IXComponent
 
     protected virtual void OnInitialized(XType<TType> xType) {}
 
-    protected virtual bool OnRead(XType<TType> xType, IXReadOperation reader, XElement element, 
-        Type expectedType, out TType result) {}
+    protected virtual bool OnRead(XType<TType> xType, IXReadOperation reader, 
+        XElement element, Type expectedType, out TType result) {}
 
-    protected virtual bool OnRead(XType<TType> xType, IXReadOperation reader, XAttribute attribute, 
-        Type expectedType, out TType result) {}
+    protected virtual bool OnRead(XType<TType> xType, IXReadOperation reader, 
+        XAttribute attribute, Type expectedType, out TType result) {}
 
-    protected virtual void OnBuild(XType<TType> xType, IXReadOperation reader, XElement element, 
-        ObjectBuilder<TType> objectBuilder) {}
+    protected virtual void OnBuild(XType<TType> xType, IXReadOperation reader, 
+        XElement element, ObjectBuilder<TType> objectBuilder) {}
 
-    protected virtual bool OnWrite(XType<TType> xType, IXWriteOperation writer, TType obj, 
-        XElement element) => false;
+    protected virtual bool OnWrite(XType<TType> xType, IXWriteOperation writer, 
+        TType obj, XElement element) => false;
 
-    protected virtual bool OnWrite(XType<TType> xType, IXWriteOperation writer, TType obj, 
-        XAttribute attribute) => false;
+    protected virtual bool OnWrite(XType<TType> xType, IXWriteOperation writer, 
+        TType obj, XAttribute attribute) => false;
 }
 ```
 
