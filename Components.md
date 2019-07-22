@@ -10,26 +10,26 @@ XMachine uses a component-based framework on all its major classes. You can add 
 An `XTypeComponent<T>` performs special read/write tasks for objects of type `T`. This type is exact: the behaviour of `XType<BaseType>` is not automatically inherited by `XType<DerivedType>`.
 
 ```csharp
-public abstract class XTypeComponent<TType> : IXComponent
+public abstract class XTypeComponent<T> : IXComponent
 {
     public bool Enabled { get; set; } = true;
 
-    protected virtual void OnInitialized(XType<TType> xType) {}
+    protected virtual void OnInitialized(XType<T> xType) {}
 
-    protected virtual bool OnRead(XType<TType> xType, IXReadOperation reader, 
-        XElement element, Type expectedType, out TType result) {}
+    protected virtual bool OnRead(XType<T> xType, IXReadOperation reader, 
+        XElement element, Type expectedType, out T result) {}
 
-    protected virtual bool OnRead(XType<TType> xType, IXReadOperation reader, 
-        XAttribute attribute, Type expectedType, out TType result) {}
+    protected virtual bool OnRead(XType<T> xType, IXReadOperation reader, 
+        XAttribute attribute, Type expectedType, out T result) {}
 
-    protected virtual void OnBuild(XType<TType> xType, IXReadOperation reader, 
-        XElement element, ObjectBuilder<TType> objectBuilder) {}
+    protected virtual void OnBuild(XType<T> xType, IXReadOperation reader, 
+        XElement element, ObjectBuilder<T> objectBuilder) {}
 
-    protected virtual bool OnWrite(XType<TType> xType, IXWriteOperation writer, 
-        TType obj, XElement element) => false;
+    protected virtual bool OnWrite(XType<T> xType, IXWriteOperation writer, 
+        T obj, XElement element) => false;
 
-    protected virtual bool OnWrite(XType<TType> xType, IXWriteOperation writer, 
-        TType obj, XAttribute attribute) => false;
+    protected virtual bool OnWrite(XType<T> xType, IXWriteOperation writer, 
+        T obj, XAttribute attribute) => false;
 }
 ```
 
