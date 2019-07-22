@@ -1,10 +1,10 @@
-By default, XMachine will use only a public parameterless constructor to instantiate objects read from XML. This restriction is customizable through the `XAutoConstructors` component. For example, to allow public, protected internal and internal constructors:
+By default, XMachine will use only a public parameterless constructor to instantiate objects as they are read from XML. This restriction is customizable through the `XAutoConstructors` component. For example, to allow public, protected internal and internal constructors:
 
 ```csharp
 XComponents.Component<XAutoConstructors>().AccessIncluded = ConstructorAccess.Internal;
 ```
 
-You can also use a delegate of type `Func<T>` to construct objects of type `T`. Pass your delegate to the `XConstructor` component on an `XType<T>`.
+For individual types, you can pass a custom `Func<T>` delegate as a constructor. This allows you to pass global arguments to a parametered constructor.
 
 ```csharp
 XDomain.Global.Reflect<MyType>().Constructor(() => new MyType("anArgument", 42));
@@ -12,17 +12,34 @@ XDomain.Global.Reflect<MyType>().Constructor(() => new MyType("anArgument", 42))
 
 ## Constructors with parameters
 
-```csharp
-public readonly struct Rect2F
-{
-    public readonly float x, y, w, h;
+XMachine supports constructors with parameters through the `XProperties<T>` component. You can direct a type to wait until some of its properties have been deserialized before constructing, then to pass those properties as arguments to a constructor. You can specify the constructor yourself, or XMachine will find one with parameters whose types and names match those of the specified properties. The matching routine ignores case, but you have to declare properties in the same order as they appear in the constructor definition.
 
-    public Rect2F(float x, float y, float w, float h)
+```csharp
+public class Account
+{
+    public MyType(string name) => Name = name;
+
+    public string Name { get; set; }
+    public double Balance { get; set; }
+}
+
+// To use the above constructor, call:
+XDomain.Global.Reflect<Account>().ConstructWith(x => x.Name);
+// Or:
+XDomain.Global.Reflect<Account>().ConstructWith(x => x.Name, (name) => new Account(name));
+```
+
+You can combine the `ConstructWith` extension method with methods to add new properties. The following example serializes a 2D vector type, but any immutable object is serializable by this method.
+
+```csharp
+public readonly struct Vector2F
+{
+    public readonly float x, y;
+
+    public Vector2F(float x, float y)
     {
         this.x = x;
         this.y = y;
-        this.w = w;
-        this.h = h;
     }
 }
 ```
@@ -32,12 +49,12 @@ XType<Rect2F> rect = XDomain.Global.Reflect<Rect2F>();
 
 XProperty<Rect2F, float> 
     x = rect.AddProperty("x", get: r => r.x),
-    y = rect.AddProperty("y", get: r => r.y),
-    w = rect.AddProperty("w", get: r => r.w),
-    h = rect.AddProperty("h", get: r => r.h);
+    y = rect.AddProperty("y", get: r => r.y);
 
-rect.ConstructWith(x, y, w, h);
+rect.ConstructWith(x, y);
 ```
+
+The automatic recognition of constructors with parameters is a pending feature.
 
 ### Circular references
 
