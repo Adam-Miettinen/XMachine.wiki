@@ -1,15 +1,3 @@
-### Components
-
-An `XTexter<T>` or `XBuilder<T>` is expected to perform the full task of serialization for an object of type `T`. When you register an `XTexter<T>` or `XBuilder<T>` through one of the provided extension methods, all other `XTypeComponent<T>` objects on that `XType<T>` will be disabled. If you don't want this, set the `leaveCompsEnabled` optional parameter to true.
-
-```csharp
-XDomain.Global.Reflect<MyType>().Register(new XTexter<MyType>(
-    reader: // reader delegate goes here,
-    writer: // writer delegate goes here,
-    leaveCompsEnabled: true
-));
-```
-
 ## XTexter
 
 For simple types, you can use an `XTexter` object to tell XMachine how to read and write them as strings. For example, take a simple 2D vector struct:
@@ -115,3 +103,15 @@ protected override void OnBuild(XType<Tuple<T1,T2>> xType, IXReadOperation reade
 ```
 
 Incidentally, this code is only here as an example: XMachine supports automatic Tuple serialization.
+
+## Other components
+
+An `XTexter<T>` or `XBuilder<T>` is expected to perform the full task of serialization for an object of type `T`. When you register an `XTexter<T>` or `XBuilder<T>` through one of the provided extension methods, all other `XTypeComponent<T>` objects on that `XType<T>` will be disabled. If you don't want this, set the `leaveCompsEnabled` optional parameter to true.
+
+```csharp
+XDomain.Global.Reflect<MyType>().Register(new XTexter<MyType>(
+    reader: // reader delegate goes here,
+    writer: // writer delegate goes here,
+    leaveCompsEnabled: true
+));
+```
