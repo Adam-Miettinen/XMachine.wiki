@@ -16,6 +16,16 @@ You don't need to provide the generic argument; doing so just performs a cast. T
 MyType obj = (MyType)XmlTools.ReadFrom("MyFile.xml");
 ```
 
+You can read and write collections of objects as the child elements of a file's root element with:
+
+```csharp
+IEnumerable<MyType> myCollectionOfObjects;
+
+XmlTools.WriteToElements(myCollectionOfObjects, "MyFile.xml");
+
+myCollectionOfObjects = XmlTools.ReadElementsFrom<MyType>("MyFile.xml");
+```
+
 ## XDomain
 
 Behind the scenes, all of these static methods are making calls to an instance of `XDomain`. An `XDomain` is an object that maintains a mapping between XML element names, object types, and components that describe how to serialize those types.
