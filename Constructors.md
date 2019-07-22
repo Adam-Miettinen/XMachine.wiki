@@ -56,7 +56,7 @@ rect.ConstructWith(x, y);
 
 The automatic recognition of constructors with parameters is a pending feature.
 
-### Circular references
+### Warning: circular references
 
 Normally, XMachine can handle circular references. An object `a` may reference `b`, and `b` may reference `a`, and both `a` and `b` can be serialized and deserialized as reference types.
 
