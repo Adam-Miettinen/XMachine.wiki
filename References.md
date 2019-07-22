@@ -1,6 +1,6 @@
-You can make your XML smaller and more readable by allowing large objects to be written as references. This means they will be fully serialized into XML only once: all other references to them will be shrunk down to a single `string` identifier.
+You can make your XML smaller and more readable by allowing large objects to be written as references. This means they will be fully serialized into XML only once: all other references to them will be shrunk down to another, more compact object (its ID).
 
-To enable references, you must supply an `XIdentifier<T>` object to provide unique `string` IDs for each object of your reference type `T`.
+To enable references, you must supply an `XIdentifier<TType, TId>` object that generates unique IDs of type `TId` for objects of your reference type `TType`. These can be constructed from any delegate of type `Func<TType, TId>`, where both `TType` and `TId` are reference types.
 
 ## Identifiers
 
@@ -10,10 +10,11 @@ For a type `MyReferenceType`:
 public class MyReferenceType
 {
     public string Name { get; set; }
+    public string Description { get; set; }
 }
 ```
 
-You can supply a delegate to act as an `XIdentifier<MyReferenceType>` by calling:
+You can supply a delegate to act as an `XIdentifier<MyReferenceType, string>` by calling:
 
 ```csharp
 XComponents.Identify((MyReferenceType x) => x.Name);
@@ -24,7 +25,8 @@ Once you make this call, XMachine will no longer write duplicate instances of `M
 ```csharp
 MyReferenceType obj = new MyReferenceType()
 {
-   Name = "ReferenceObject"
+   Name = "ReferenceObject",
+   Description = "A lengthy description that I would rather not serialize more than once."
 };
 
 XmlTools.WriteToElements(new MyReferenceType[] { obj, obj, obj }, "MyFile.xml");
@@ -37,6 +39,7 @@ This will produce XML of:
 <xml>
     <MyReferenceType>
         <Name>ReferenceObject</Name>
+        <Description>A lengthy description that I would rather not serialize more than once.</Description>
     </MyReferenceType>
     <MyReferenceType>ReferenceObject</MyReferenceType>
     <MyReferenceType>ReferenceObject</MyReferenceType>
@@ -69,7 +72,7 @@ XmlTools.WriteWith((MyReferenceType x) => x.Name, myContextualObjects)
     .WriteToElements(objectsToSerialize, "MyFile.xml");
 ```
 
-You must then provide the same identifier and collection when you deserialize these objects back.
+You must then provide the same identifier and collection when you deserialize these objects.
 
 ```csharp
 IEnumerable<object> deserializedObjects = XmlTools
