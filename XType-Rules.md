@@ -20,6 +20,8 @@ public static void BookRule(XType<Book> xType)
 }
 ```
 
+Remember: the `[XTypeRule]` attribute will only be recognized on public static methods declared in public classes in assemblies that have the `[XMachineAssembly]` attribute. (To add the assembly attribute, just add `[assembly: XMachineAssembly]` outside a type declaration anywhere in your project, ideally in your _AssemblyInfo.cs_ file.)
+
 ## Generic rules
 
 Generic `XTypeRule` methods are supported, allowing you to apply the same behaviour to all types that derive from a base type. To make the above example work for all types that derive from `Book`, you would write:
