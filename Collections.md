@@ -1,9 +1,11 @@
-XMachine automatically supports serialization and deserialization for arrays of any rank, and for a variety of types that implement `IEnumerable`. These are:
+XMachine automatically supports serialization and deserialization for arrays of any rank, and for a variety of types that implement `IEnumerable`. All types in `System.Collections.Generic`, and most types in `System.Collections`, are supported. Specifically, a type is supported if it inherits from:
 
-* `IDictionary<TKey, TValue>`, where `bool ContainsKey(TKey key)`, the set accessor for `TValue this[TKey key]`, and `void Add(TKey key, TValue value)` are WAI.
-* `IDictionary`, where `bool Contains(object key)`, the set accessor for `object this[object key]`, and `void Add(object key, object value)` are WAI.
-* `ICollection<T>`, where `void Add(T item)` is WAI.
-* `IList`, where `void Add(object value)` is WAI.
+* `IDictionary<TKey, TValue>`
+* `IDictionary`
+* `ICollection<T>` and `void Add(T item)` is WAI
+* `IList`
+* `Queue<T>`
+* `Stack<T>`
 
 Serialization for readonly collections is a pending feature.
 
@@ -48,13 +50,13 @@ Produces an XML file of:
 
 ## Customizing collections
 
-You can customize the behaviour of a collection type using the `XCollection<TCollection, TItem>` component. This is the base class for all the `XTypeComponent<T>` objects that manage collection behaviour. Retrieve the component using the extension method `XType<T>.Collection<TCollection, TItem>()`.
+You can customize the behaviour of a collection type using the `XCollection<T>` component. This is the base class for all the `XTypeComponent<T>` objects that manage collection behaviour. Retrieve the component using the extension method `XType<T>.Collection<T>()`.
 
 To change the element name of collection elements from `li` to something else:
 
 ```csharp
 XDomain.Global.Reflect<MyCollectionType>()
-    .Collection<MyCollectionType, MyItemType>().ItemName = "MyItemElementName";
+    .Collection<MyCollectionType>().ItemName = "MyItemElementName";
 ```
 
 This would affect only the type `MyCollectionType`. To make the same change apply globally to all collections, you would edit the same property of the `XMachineComponent` called `XAutoCollections`:
@@ -63,7 +65,7 @@ This would affect only the type `MyCollectionType`. To make the same change appl
 XComponents.Component<XAutoCollections>().ItemName = "MyItemElementName";
 ```
 
-Like all components, you can disable or remove the `XAutoCollections` and `XCollection<TCollection, TItem>` components if you want to handle collection-like code on your own.
+Like all components, you can disable or remove the `XAutoCollections` and `XCollection<T>` components if you want to handle collection-like code on your own.
 
 You may also subclass the abstract `XCollection<TCollection, TItem>` — it behaves much like an `XBuilder<TCollection>`.
 
@@ -71,7 +73,7 @@ You may also subclass the abstract `XCollection<TCollection, TItem>` — it beha
 
 ```csharp
 XDomain.Global.Reflect<MyCollectionType>()
-    .Collection<MyCollectionType, MyItemType>().ItemsAsElements = true;
+    .Collection<MyCollectionType>().ItemsAsElements = true;
 ```
 
 The above call will disable element wrapping for a collection type, similar to applying `[XmlElementAttribute]` to a property. This is mainly an aesthetic choice. For example:
