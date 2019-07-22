@@ -31,15 +31,15 @@ public abstract class XTypeComponent<T> : IXComponent
 }
 ```
 
-The `OnRead` methods are called early in a read operation. These methods are used by `XTexter<T>` to read the object directly from string data. If `OnRead` returns true, the `out` parameter is taken as the deserialized result and no further processing on that XML is performed.
+The `OnRead` methods are called early in a read operation. These methods are used by `XTexter<T>` (see [Custom Serialization](Custom-Serialization)) to read the object directly from string data. If `OnRead` returns true, the `out` parameter is taken as the deserialized result and no further processing on that XML is performed.
 
 The `OnBuild` method is called after `OnRead` and includes an additional argument: an instance of `ObjectBuilder<T>`. This object wraps the deserialized object in its `Object` property, and allows components to add tasks through `AddTask(Func<bool>)` that must be finished before the object is considered finished. A task (which is a delegate of type `Func<bool>` is finished when it returns true.
 
-The `OnWrite` methods are straightforward: they are called when the user or another component has asked that an object be written to a piece of XML, either an element or an attribute.
+The `OnWrite` methods are straightforward: they are called when the user or another component has asked that an object be written to an element or attribute.
 
 ## XReaderComponent
 
-The `XReaderComponent` class plugs into an instance of `XReader` to extend its functionality. The only example of this kind of component in vanilla XMachine is `XIdentifierReader`, a class that handles reading with references.
+The `XReaderComponent` class plugs into an instance of `XReader` to extend its functionality. The only example of this kind of component in vanilla XMachine is `XIdentifierReader`, a class that handles [reading with references](References).
 
 ```csharp
 public abstract class XReaderComponent : IXComponent
@@ -61,7 +61,7 @@ public abstract class XReaderComponent : IXComponent
 
 The `OnRead` methods are called early in the process of reading from an `XElement` or `XAttribute`, before any `XTypeComponent<T>` methods are called. If an `OnRead` method returns true, the out parameter is added to the `XReader`'s queue of tasks and all further processing of the current XML object stops.
 
-The `OnSubmit` method is called whenever an object is submitted to the `XReader`. This can occur before reading starts, if the user submits contextual objects, or it can happen as objects read from XML are constructed.
+The `OnSubmit` method is called whenever an object is submitted to the `XReader`. This happens when you submit contextual objects and when objects read from XML are constructed.
 
 ## XWriterComponent
 
@@ -101,10 +101,10 @@ public abstract class XMachineComponent : IXComponent
 }
 ```
 
-Examples of `XMachineComponent` include `XAutoCollections` and `XAutoProperties`, which use `OnCreateXType<T>(XType<T>)` to add `XTypeComponent<T>` objects that handle reading and writing collection items and object properties.
+Examples of `XMachineComponent` include `XAutoCollections` and `XAutoProperties`, which use `OnCreateXType<T>(XType<T>)` to add `XTypeComponent<T>` objects that handle reading and writing [collection items](Collections) and [object properties](Properties).
 
 Another example is `XIdentifiers`, which uses `OnCreateReader(XReader)` and `OnCreateWriter(XWriter)` to add `XReaderComponent` and `XWriterComponent` objects that handle the serialization of references.
 
-The `OnInspectType` method is called early, either when the component is registered with `XComponents.Register(XMachineComponent)` or when a new assembly is loaded into the application domain. If an assembly has the `[XMachineAssembly]` attribute, XMachine scans every type in the assembly* and allows components to collect information from it.
+The `OnInspectType` method is called early, either when the component is registered with `XComponents.Register(XMachineComponent)` or when a new assembly is loaded into the application domain. If an assembly has the `[XMachineAssembly]` attribute, XMachine scans the public types defined in the assembly* and allows components to process them.
 
 \* Except for arrays, generic parameters, constructed generic types, COM/interop types, and types that have the `[XIgnore]` attribute.
