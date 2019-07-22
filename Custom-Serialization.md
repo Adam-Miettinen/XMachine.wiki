@@ -27,7 +27,7 @@ XDomain.Global.Reflect<Vector2F>().Texter(
     writer: obj => string.Concat(obj.X, ",", obj.Y));
 ```
 
-The `writer` delegate is optional: if you pass nothing, the type's `ToString()` method will be used.
+The `writer` delegate is optional: if omitted, the type's `ToString()` method will be used.
 
 ## XBuilder
 
@@ -44,11 +44,13 @@ public abstract class XBuilder<T>
 }
 ```
 
-**Writing with XBuilder** is straightforward: the `XElement` argument is the XML element to which your object should be written, and the `IXWriteOperation` object gives you access to methods to create elements and attributes. Any XML you create with these methods will properly take into account references, properties, collections, etc. and will look just like the XML that XMachine automatically creates.
+**Writing with XBuilder** is straightforward: the `XElement` argument is the XML element to which your object should be written, and the `IXWriteOperation` object gives you access to methods to create elements and attributes. Any XML you create with these methods will properly take into account [references](References), [properties](Properties), [collections](Collections), etc. It will look just like the XML that XMachine automatically creates.
 
-**Reading with XBuilder** is more complex because of the possibility of backward and circular references. Objects you request that `IXReadOperation` deserialize might not be available right away.
+**Reading with XBuilder** is more complex because of the possibility of backward and circular references. Objects you request that `IXReadOperation` deserialize might not be available right away: their construction might be delayed as they wait for the object to which they refer to be read from later in the XML document.
 
-To help you program around that, both `IXReadOperation` and `ObjectBuilder<T>` let you schedule tasks for later completion. The following example illustrates this pattern. Suppose we have a `Tuple<T1>` singleton type with a single readonly property, `Item1`. An `XBuilder<Tuple<T1>>` might look like:
+To help you program around that, both `IXReadOperation` and `ObjectBuilder<T>` let you schedule tasks for later completion. The following example illustrates this pattern.
+
+Suppose we have a `Tuple<T1>` singleton type with a single readonly property, `Item1`. Tuple serialization is automatically supported by XMachine, but if we want to build our own method using `XBuilder<T>`, it might look like this:
 
 ```csharp
 protected override void OnBuild(XType<Tuple<T1>> xType, IXReadOperation reader, 
@@ -72,10 +74,12 @@ And for a more complicated example, consider `Tuple<T1,T2>`.
 protected override void OnBuild(XType<Tuple<T1,T2>> xType, IXReadOperation reader, 
     XElement element, ObjectBuilder<Tuple<T1,T2>> objectBuilder)
 {
+    // Create variables for capture that store whether the read operations have finished
     bool read1 = false, read2 = false;
     T1 item1 = default;
     T2 item2 = default;
 
+    // Ask the reader to read Item1 and Item2 from sub-elements
     reader.Read<T1>(element.Element("Item1"), value =>
     {
         item1 = value;
@@ -89,7 +93,6 @@ protected override void OnBuild(XType<Tuple<T1,T2>> xType, IXReadOperation reade
     });
 
     // Schedule the object builder to construct the Tuple once both values are read
-
     objectBuilder.AddTask(() =>
     {
         if (found1 && found2)
@@ -101,8 +104,6 @@ protected override void OnBuild(XType<Tuple<T1,T2>> xType, IXReadOperation reade
     });
 }
 ```
-
-Incidentally, this code is only here as an example: XMachine supports automatic Tuple serialization.
 
 ## Other components
 
