@@ -67,7 +67,8 @@ XDomain.Global.Reflect<MyType>().Property(x => x.Name).WriteIf = (x) => x.Age >=
 The `WriteAs` property lets you change whether properties are written as elements (the default), attributes, or inner element text either. (XMachine also supports the traditional `[XmlAttribute]` and `[XmlText]` attributes.)
 
 ```csharp
-XDomain.Global.Reflect<MyType>().Property(x => x.Name).WriteAs = PropertyWriteMode.Attribute;
+XDomain.Global.Reflect<MyType>().Property(x => x.Name).WriteAs = 
+    PropertyWriteMode.Attribute;
 // Or:
 XDomain.Global.Reflect<MyType>().Property(x => x.Name).WriteAsAttribute();
 ```
