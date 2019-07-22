@@ -2,7 +2,7 @@ XMachine automatically supports serialization and deserialization for arrays of 
 
 * `IDictionary<TKey, TValue>`
 * `IDictionary`
-* `ICollection<T>` and `void Add(T item)` is WAI
+* `ICollection<T>`, where `void Add(T item)` is working as intended
 * `IList`
 * `Queue<T>`
 * `Stack<T>`
