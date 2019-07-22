@@ -12,7 +12,7 @@ XDomain.Global.Reflect<MyType>().Constructor(() => new MyType("anArgument", 42))
 
 ## Constructors with parameters
 
-XMachine supports constructors with parameters through the `XProperties<T>` component. You can direct a type to wait until some of its properties have been deserialized before constructing, then to pass those properties as arguments to a constructor. You can specify the constructor yourself, or XMachine will find one with parameters whose types and names match those of the specified properties. The matching routine ignores case, but you have to declare properties in the same order as they appear in the constructor definition.
+XMachine supports constructors with parameters through the `XProperties<T>` component. You can direct a type to wait until some of its [properties](Properties) have been deserialized before constructing, then to pass those properties as arguments to a constructor. You can specify the constructor yourself, or XMachine will find one with parameters whose types and names match those of the specified properties. The matching routine ignores case, but you have to declare properties in the same order as they appear in the constructor definition.
 
 ```csharp
 public class Account
