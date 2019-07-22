@@ -67,6 +67,37 @@ Like all components, you can disable or remove the `XAutoCollections` and `XColl
 
 You may also subclass the abstract `XCollection<TCollection, TItem>` — it behaves much like an `XBuilder<TCollection>`.
 
+### ItemsAsElements
+
+```csharp
+XDomain.Global.Reflect<MyCollectionType>()
+    .Collection<MyCollectionType, MyItemType>().ItemsAsElements = true;
+```
+
+The above call will disable element wrapping for a collection type, similar to applying `[XmlElementAttribute]` to a property. This is mainly an aesthetic choice. For example:
+
+```csharp
+XDomain.Global.Reflect<object[]>().ItemsAsElements = true;
+XmlTools.WriteToElements(
+    new object[] { new MyTypeA(), new MyTypeB() }, 
+    "MyFile.xml");
+```
+
+Would produce:
+
+```xml
+<xml>
+    <Array1.-Object->
+        <MyTypeA>
+            // MyTypeA's XML
+        </MyTypeA>
+        <MyTypeB>
+            // MyTypeB's XML
+        </MyTypeB>
+    </Array1.-Object->
+</xml>
+```
+
 ### Dictionary entries
 
 The types `System.Collections.Generic.KeyValuePair<TKey, TValue>` and `System.Collections.DictionaryEntry` will automatically be serialized as a pair of elements, as shown in the above example. You can customize their element names in the same way:
