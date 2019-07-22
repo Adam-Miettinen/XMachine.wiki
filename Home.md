@@ -10,4 +10,4 @@ XMachine is currently in private alpha, meaning I am finishing features and fixi
 
 ## Getting Started
 
-The [Basics](Basics) page introduces you to programming with XMachine. To get more information about working with the built-in features, you can read the pages on [Properties](Properties), [Collections], [Constructors] and [References]. The rest of the wiki deals with advanced customization.
+The [Basics](Basics) page introduces you to programming with XMachine. To get more information about working with the built-in features, you can read the pages on [Properties](Properties), [Collections](Collections), [Constructors](Constructors) and [References](References). The rest of the wiki deals with advanced customization.
