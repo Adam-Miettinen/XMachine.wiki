@@ -68,6 +68,8 @@ XComponents.Component<XAutoCollections>().ItemName = "MyItemElementName";
 
 Like all components, you can disable or remove the `XAutoCollections` and `XCollection<TCollection, TItem>` components if you want to handle collection-like code on your own.
 
+You may also subclass the abstract `XCollection<TCollection, TItem>` — it behaves much like an `XBuilder<TCollection>`.
+
 ### Dictionary entries
 
 The types `System.Collections.Generic.KeyValuePair<TKey, TValue>` and `System.Collections.DictionaryEntry` will automatically be serialized as a pair of elements, as shown in the above example. You can customize their element names in the same way:
