@@ -1,15 +1,13 @@
 ### Components
 
-An `XTexter<T>` or `XBuilder<T>` is expected to perform the full task of serialization for an object of type `T`. When you register an `XTexter<T>` or `XBuilder<T>` through one of the provided extension methods, all other `XTypeComponent<T>` objects on that `XType<T>` will be disabled. If you don't want this, circumvent the extension method and call:
+An `XTexter<T>` or `XBuilder<T>` is expected to perform the full task of serialization for an object of type `T`. When you register an `XTexter<T>` or `XBuilder<T>` through one of the provided extension methods, all other `XTypeComponent<T>` objects on that `XType<T>` will be disabled. If you don't want this, set the `leaveCompsEnabled` optional parameter to true.
 
 ```csharp
 XDomain.Global.Reflect<MyType>().Register(new XTexter<MyType>(
     reader: // reader delegate goes here,
-    writer: // writer delegate goes here
+    writer: // writer delegate goes here,
+    leaveCompsEnabled: true
 ));
-```
-```csharp
-XDomain.Global.Reflect<MyType>().Register(new MyTypeXBuilder());
 ```
 
 ## XTexter
