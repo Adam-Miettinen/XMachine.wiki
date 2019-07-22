@@ -49,7 +49,7 @@ Produces an XML file of:
 
 The `KeyValuePair<TKey, TValue>`
 
-!!! Customizing collections
+## Customizing collections
 
 You can customize the behaviour of a collection type using the `XCollection<TCollection, TItem>` component. This is the base class for all the `XTypeComponent<T>` objects that manage collection behaviour. Retrieve the component using the extension method `XType<T>.Collection<TCollection, TItem>()`.
 
@@ -65,6 +65,28 @@ This would affect only the type `MyCollectionType`. To make the same change appl
 ```csharp
 XComponents.Component<XAutoCollections>().ItemName = "MyItemElementName";
 ```
+
+### Disable collections
+
+Like all components, you can disable or remove the `XAutoCollections` and `XCollection<TCollection, TItem>` components if you want to handle collection-like code on your own.
+
+```csharp
+XCollection<MyCollectionType, MyCollectionItem> xCollection =
+    XDomain.Global.Reflect<MyCollectionType>().Collection<MyCollectionType, MyCollectionItem>();
+// To disable for a type
+xCollection.Disable();
+// To remove for a type
+XDomain.Global.Reflect<MyCollectionType>().Deregister(xCollection);
+
+
+XMachineComponent xAutoCollections = XComponents.Component<XAutoCollections>();
+// To disable for all future types
+xAutoCollections.Disable();
+// To remove for all future types
+XComponents.Deregister(xAutoCollections);
+```
+
+### Dictionary entries
 
 The types `System.Collections.Generic.KeyValuePair<TKey, TValue>` and `System.Collections.DictionaryEntry` will automatically be serialized as a pair of elements, as shown in the above example. You can customize their element names in the same way:
 
