@@ -5,3 +5,5 @@ XMachine (pronounced "ex machine," or "ex machina" if you're fancy) is an XML se
 * Compact, human-readable XML output
 * Automatic serialization of all commonly-used object types
 * A strongly-typed custom serialization API that doesn't impose interfaces or attributes on your classes
+
+XMachine is currently in private alpha, meaning I am finishing features and fixing bugs.
