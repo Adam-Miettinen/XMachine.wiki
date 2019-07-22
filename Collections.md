@@ -54,6 +54,8 @@ Produces an XML file of:
 
 You can customize the behaviour of a collection type using the `XCollection<T>` component. This is the base class for all the `XTypeComponent<T>` objects that manage collection behaviour. Retrieve the component using the extension method `XType<T>.Collection<T>()`.
 
+### Element names
+
 To change the element name of collection elements from `li` to something else:
 
 ```csharp
