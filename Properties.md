@@ -46,6 +46,8 @@ XDomain.Global.Reflect<MyType>().AddProperty(
     set: (x, val) => x.Age = val / 12);
 ```
 
+The new property doesn't have be a property in the C# sense; you can create a property that represents a field, a transformation of a property or field, or any information you want to record and that the get/set delegates can access.
+
 ### Customizing Properties
 
 You can customize individual types and properties through the `XProperties<T>` component on `XType<T>`, accessible via the `XType<T>.Properties()` extension method. For example, to hide the property `MyType.Age` from the serializer, call:
