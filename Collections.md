@@ -1,12 +1,11 @@
-XMachine automatically supports serialization and deserialization for the following collection types:
+XMachine automatically supports serialization and deserialization for arrays of any rank, and for a variety of types that implement `IEnumerable`. These are:
 
-* Arrays of any rank
-* Implementers of `IEnumerable`, where `IEnumerator GetEnumerator()` is implemented. Including, in order of priority:
-** `IDictionary<TKey, TValue>`, where `bool ContainsKey(TKey key)`, the set accessor for `TValue this[TKey key]`, and `void Add(TKey key, TValue value)` are implemented.
-** `IDictionary`, where `bool Contains(object key)`, the set accessor for `object this[object key]`, and `void Add(object key, object value)` are implemented.
-** `ICollection<T>`, where `void Add(T item)` is implemented.
-** `IList`, where `void Add(object value)` is implemented.
-* Serialization for readonly collections is a pending feature.
+* `IDictionary<TKey, TValue>`, where `bool ContainsKey(TKey key)`, the set accessor for `TValue this[TKey key]`, and `void Add(TKey key, TValue value)` are WAI.
+* `IDictionary`, where `bool Contains(object key)`, the set accessor for `object this[object key]`, and `void Add(object key, object value)` are WAI.
+* `ICollection<T>`, where `void Add(T item)` is WAI.
+* `IList`, where `void Add(object value)` is WAI.
+
+Serialization for readonly collections is a pending feature.
 
 By default, collection items are read and written as nested sub-elements, e.g. `<li>CollectionItem</li>`. For example, the following code:
 
@@ -46,8 +45,6 @@ Produces an XML file of:
     </Dictionary.-String_Int32->
 </xml>
 ```
-
-The `KeyValuePair<TKey, TValue>`
 
 ## Customizing collections
 
