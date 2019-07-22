@@ -1,6 +1,10 @@
+You can make your XML smaller and more readable by allowing large objects to be written as references. This means they will be fully serialized into XML only once: all other references to them will be shrunk down to a single `string` identifier.
+
+To enable references, you must supply an `XIdentifier<T>` object to provide unique `string` IDs for each object of your reference type `T`.
+
 ## Identifiers
 
-The user can enable object references for any type by providing XMachine with a delegate that gives each instance of that type a unique `string` ID. For a type `MyReferenceType`:
+For a type `MyReferenceType`:
 
 ```csharp
 public class MyReferenceType
@@ -9,13 +13,13 @@ public class MyReferenceType
 }
 ```
 
-You can enable references by calling:
+You can supply a delegate to act as an `XIdentifier<MyReferenceType>` by calling:
 
 ```csharp
 XComponents.Identify((MyReferenceType x) => x.Name);
 ```
 
-Then, XMachine will no longer write duplicate instances of `MyReferenceType` if they have the same ID, and IDs will be assigned from the `Name` property.
+Once you make this call, XMachine will no longer write duplicate instances of `MyReferenceType` if they have the same ID, and IDs will be assigned from the `Name` property.
 
 ```csharp
 MyReferenceType obj = new MyReferenceType()
@@ -26,7 +30,7 @@ MyReferenceType obj = new MyReferenceType()
 XmlTools.WriteToElements(new MyReferenceType[] { obj, obj, obj }, "MyFile.xml");
 ```
 
-This produces XML of:
+This will produce XML of:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -41,7 +45,7 @@ This produces XML of:
 
 ### Local Identifiers
 
-An identifier registered with `XComponents.Identify` will be used by every `XReader` and `XWriter` in every `XDomain`. To register an identifier for a single read or write operation, use the `ReadWith` and `WriteWith` extension methods:
+An identifier registered with `XComponents.Identify` will be used by every `XReader` and `XWriter` in every `XDomain`. To register an identifier for a single read or write operation, use the static/extension `ReadWith` and `WriteWith` methods.
 
 ```csharp
 XmlTools.WriteWith((MyReferenceType x) => x.Name)
@@ -54,7 +58,7 @@ IEnumerable<object> deserializedObjects = XmlTools
     .ReadElementsFrom("MyFile.xml");
 ```
 
-## Contextual Objects
+## Contextual objects
 
 XMachine also supports reading and writing with references to _contextual objects_, objects that exist in memory rather than in the XML document. You can provide contextual objects to `XReader` and `XWriter` before any read or write operation.
 
@@ -65,7 +69,7 @@ XmlTools.WriteWith((MyReferenceType x) => x.Name, myContextualObjects)
     .WriteToElements(objectsToSerialize, "MyFile.xml");
 ```
 
-You must then provide the same collection when you deserialize the objects.
+You must then provide the same identifier and collection when you deserialize these objects back.
 
 ```csharp
 IEnumerable<object> deserializedObjects = XmlTools
