@@ -56,7 +56,7 @@ You can customize individual types and properties through the `XProperties<T>` c
 XDomain.Global.Reflect<MyType>().Properties().Remove(x => x.Age);
 ```
 
-Each property is represented by an `XProperty<T, TProperty>` object that can be accessed via `XType<T>.Property(Expression<Func<T, TProperty>>)`. This object exposes a predicate that let you add conditions on when the property should be written. For example, to censor the `MyType.Name` property when `MyType.Age < 18`, you would call:
+Each property is represented by an `XProperty<T, TProperty>` object that can be accessed via `XType<T>.Property(Expression<Func<T, TProperty>>)`. This object can be customized as well. For example, to censor the `MyType.Name` property when `MyType.Age < 18`, you can use the `Predicate<T> WriteIf` property:
 
 ```csharp
 XDomain.Global.Reflect<MyType>().Property(x => x.Name).WriteIf = (x) => x.Age >= 18;
