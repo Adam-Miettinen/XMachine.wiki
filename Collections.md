@@ -1,12 +1,13 @@
 XMachine automatically supports serialization and deserialization for the following collection types:
 
 * Arrays of any rank
-* `ICollection<T>`, where `void Add(T obj)` is implemented.
-* `IList`, where `void Add(object obj)` is implemented.
-* `IDictionary<TKey, TValue>`, where `bool ContainsKey(TKey key)`, the set accessor for `TValue this[TKey key]`, and `void Add(TKey key, TValue value)` are implemented.
-* `IDictionary`, as above.
+* Implementers of `IEnumerable`, where `IEnumerator GetEnumerator()` is implemented, including:
+** `ICollection<T>`, where `void Add(T obj)` is implemented.
+** `IList`, where `void Add(object obj)` is implemented.
+** `IDictionary<TKey, TValue>`, where `bool ContainsKey(TKey key)`, the set accessor for `TValue this[TKey key]`, and `void Add(TKey key, TValue value)` are implemented.
+** `IDictionary`, as above.
 
-By default, collection items are written as nested sub-elements, e.g. `<li>CollectionItem</li>`. For example, the following code:
+By default, collection items are read and written as nested sub-elements, e.g. `<li>CollectionItem</li>`. For example, the following code:
 
 ```csharp
 XmlTools.WriteToElements(new object[] 
