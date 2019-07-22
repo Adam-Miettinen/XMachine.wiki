@@ -46,11 +46,11 @@ XDomain.Global.Reflect<MyType>().AddProperty(
     set: (x, val) => x.Age = val / 12);
 ```
 
-The new property doesn't have be a property in the C# sense; you can create a property that represents a field, a transformation of a property or field, or any information you want to record and that the get/set delegates can access.
+The new property doesn't have be a property in the C# sense; you can create a property that represents a field, a transformation of a property or field, or any other data you want to persist!
 
 ## Customizing Properties
 
-You can customize individual types and properties through the `XProperties<T>` component on `XType<T>`, accessible via the `XType<T>.Properties()` extension method. For example, to hide the property `MyType.Age` from the serializer, call:
+You can customize individual types and properties through the `XProperties<T>` [component](Components) on `XType<T>`, accessible via the `XType<T>.Properties()` extension method. For example, to hide the property `MyType.Age` from the serializer, call:
 
 ```csharp
 XDomain.Global.Reflect<MyType>().Properties().Remove(x => x.Age);
@@ -64,7 +64,7 @@ For example, to censor the `MyType.Name` property when `MyType.Age < 18`, you ca
 XDomain.Global.Reflect<MyType>().Property(x => x.Name).WriteIf = (x) => x.Age >= 18;
 ```
 
-The `WriteAs` property lets you change whether properties are written as elements (the default), attributes, or inner element text either. (XMachine also supports the traditional `[XmlAttribute]` and `[XmlText]` attributes.)
+The `WriteAs` property lets you change whether properties are written as elements (the default), attributes, or inner element text either.
 
 ```csharp
 XDomain.Global.Reflect<MyType>().Property(x => x.Name).WriteAs = 
@@ -72,3 +72,5 @@ XDomain.Global.Reflect<MyType>().Property(x => x.Name).WriteAs =
 // Or:
 XDomain.Global.Reflect<MyType>().Property(x => x.Name).WriteAsAttribute();
 ```
+
+XMachine will automatically set the `WriteAs` property to attribute or text if it encounters the `[XmlAttribute]` or `[XmlText]` attributes.
