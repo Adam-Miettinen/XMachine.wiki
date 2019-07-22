@@ -67,7 +67,7 @@ Like all components, you can disable or remove the `XAutoCollections` and `XColl
 
 You may also subclass the abstract `XCollection<TCollection, TItem>` — it behaves much like an `XBuilder<TCollection>`.
 
-### ItemsAsElements
+### Items as elements
 
 ```csharp
 XDomain.Global.Reflect<MyCollectionType>()
