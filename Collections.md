@@ -59,15 +59,13 @@ You can customize the behaviour of a collection type using the `XCollection<T>` 
 To change the element name of collection elements from `li` to something else:
 
 ```csharp
-XDomain.Global.Reflect<MyCollectionType>().Collection()
-    .ItemName = "MyItemElementName";
+XDomain.Global.Reflect<MyCollectionType>().Collection().ItemName = "MyItemElementName";
 ```
 
 This would affect only the type `MyCollectionType`. To make the same change apply globally to all collections, you would edit the same property of the `XMachineComponent` called `XAutoCollections`:
 
 ```csharp
-XComponents.Component<XAutoCollections>()
-    .ItemName = "MyItemElementName";
+XComponents.Component<XAutoCollections>().ItemName = "MyItemElementName";
 ```
 
 Like all components, you can disable or remove the `XAutoCollections` and `XCollection<T>` components if you want to handle collection-like code on your own.
@@ -75,15 +73,13 @@ Like all components, you can disable or remove the `XAutoCollections` and `XColl
 ### Items as elements
 
 ```csharp
-XDomain.Global.Reflect<MyCollectionType>().Collection()
-    .ItemsAsElements = true;
+XDomain.Global.Reflect<MyCollectionType>().Collection().ItemsAsElements = true;
 ```
 
 The above call will disable element wrapping for a collection type, similar to applying `[XmlElementAttribute]` to a property. This is mainly an aesthetic choice. For example:
 
 ```csharp
-XDomain.Global.Reflect<object[]>().Collection()
-    .ItemsAsElements = true;
+XDomain.Global.Reflect<object[]>().Collection().ItemsAsElements = true;
 
 XmlTools.WriteToElements(
     new object[] { new MyTypeA(), new MyTypeB() }, 
