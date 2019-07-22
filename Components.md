@@ -33,6 +33,12 @@ public abstract class XTypeComponent<T> : IXComponent
 }
 ```
 
+The `OnRead` methods are called early in a read operation. These methods are used by `XTexter<T>` to read the object directly from string data. If `OnRead` returns true, the `out` parameter is taken as the deserialized result and no further processing on that XML is performed.
+
+The `OnBuild` method is called after `OnRead` and includes an additional argument: an instance of `ObjectBuilder<T>`. This object wraps the deserialized object in its `Object` property, and allows components to add tasks through `AddTask(Func<bool>)` that must be finished before the object is considered finished. A task (which is a delegate of type `Func<bool>` is finished when it returns true.
+
+The `OnWrite` methods are straightforward: they are called when the user or another component has asked that an object be written to a piece of XML, either an element or an attribute.
+
 ## XReaderComponent
 
 ## XWriterComponent
