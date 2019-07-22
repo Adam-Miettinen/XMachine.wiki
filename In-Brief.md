@@ -32,3 +32,6 @@ The rest of the functionality of `XType<T>` is contained in components. These ar
 
 ## XWriter and XReader
 
+
+
+Extension methods exist for all the default functionality of `XWriter` and `XReader`, so most users will never have to interact with these objects directly.
