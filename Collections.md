@@ -1,11 +1,12 @@
 XMachine automatically supports serialization and deserialization for the following collection types:
 
 * Arrays of any rank
-* Implementers of `IEnumerable`, where `IEnumerator GetEnumerator()` is implemented, including:
-** `ICollection<T>`, where `void Add(T obj)` is implemented.
-** `IList`, where `void Add(object obj)` is implemented.
+* Implementers of `IEnumerable`, where `IEnumerator GetEnumerator()` is implemented. Including, in order of priority:
 ** `IDictionary<TKey, TValue>`, where `bool ContainsKey(TKey key)`, the set accessor for `TValue this[TKey key]`, and `void Add(TKey key, TValue value)` are implemented.
-** `IDictionary`, as above.
+** `IDictionary`, where `bool Contains(object key)`, the set accessor for `object this[object key]`, and `void Add(object key, object value)` are implemented.
+** `ICollection<T>`, where `void Add(T item)` is implemented.
+** `IList`, where `void Add(object value)` is implemented.
+* Serialization for readonly collections is a pending feature.
 
 By default, collection items are read and written as nested sub-elements, e.g. `<li>CollectionItem</li>`. For example, the following code:
 
@@ -46,15 +47,28 @@ Produces an XML file of:
 </xml>
 ```
 
-You can customize the behaviour of a collection type using the `XCollection<TCollection, TItem>` component. This component is accessed via `XType<T>.Collection<TCollection, TItem>()`. For example, to change the element name of collection elements from `li` to `item`:
+The `KeyValuePair<TKey, TValue>`
+
+!!! Customizing collections
+
+You can customize the behaviour of a collection type using the `XCollection<TCollection, TItem>` component. This is the base class for all the `XTypeComponent<T>` objects that manage collection behaviour. Retrieve the component using the extension method `XType<T>.Collection<TCollection, TItem>()`.
+
+To change the element name of collection elements from `li` to something else:
 
 ```csharp
 XDomain.Global.Reflect<MyCollectionType>()
-    .Collection<MyCollectionType, MyItemType>().ItemName = "item";
+    .Collection<MyCollectionType, MyItemType>().ItemName = "MyItemElementName";
 ```
 
-To make the same change apply globally to all collections, you would edit the `XAutoCollections` component:
+This would affect only the type `MyCollectionType`. To make the same change apply globally to all collections, you would edit the same property of the `XMachineComponent` called `XAutoCollections`:
 
 ```csharp
-XComponents.Component<XAutoCollections>().ItemName = "item";
+XComponents.Component<XAutoCollections>().ItemName = "MyItemElementName";
+```
+
+The types `System.Collections.Generic.KeyValuePair<TKey, TValue>` and `System.Collections.DictionaryEntry` will automatically be serialized as a pair of elements, as shown in the above example. You can customize their element names in the same way:
+
+```csharp
+XComponents.Component<XAutoCollections>().KeyName = "MyDictionaryKeyName";
+XComponents.Component<XAutoCollections>().ValueName = "MyDictionaryValueName";
 ```
