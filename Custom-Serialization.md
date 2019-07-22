@@ -1,6 +1,6 @@
 ### Components
 
-When you register an `XTexter<T>` or `XBuilder<T>` through one of the provided extension methods, all other `XTypeComponent<T>` objects on that `XType<T>` will be disabled. These components are expected to perform the full task of serialization. If you don't want this behaviour, circumvent the extension method and call:
+An `XTexter<T>` or `XBuilder<T>` is expected to perform the full task of serialization for an object of type `T`. When you register an `XTexter<T>` or `XBuilder<T>` through one of the provided extension methods, all other `XTypeComponent<T>` objects on that `XType<T>` will be disabled. If you don't want this, circumvent the extension method and call:
 
 ```csharp
 XDomain.Global.Reflect<MyType>().Register(new XTexter<MyType>(
