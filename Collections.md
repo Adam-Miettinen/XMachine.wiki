@@ -66,25 +66,7 @@ This would affect only the type `MyCollectionType`. To make the same change appl
 XComponents.Component<XAutoCollections>().ItemName = "MyItemElementName";
 ```
 
-### Disable collections
-
 Like all components, you can disable or remove the `XAutoCollections` and `XCollection<TCollection, TItem>` components if you want to handle collection-like code on your own.
-
-```csharp
-XCollection<MyCollectionType, MyCollectionItem> xCollection =
-    XDomain.Global.Reflect<MyCollectionType>().Collection<MyCollectionType, MyCollectionItem>();
-// To disable for a type
-xCollection.Disable();
-// To remove for a type
-XDomain.Global.Reflect<MyCollectionType>().Deregister(xCollection);
-
-
-XMachineComponent xAutoCollections = XComponents.Component<XAutoCollections>();
-// To disable for all future types
-xAutoCollections.Disable();
-// To remove for all future types
-XComponents.Deregister(xAutoCollections);
-```
 
 ### Dictionary entries
 
