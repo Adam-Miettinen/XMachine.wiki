@@ -100,7 +100,7 @@ Would strip out the `<li>` elements, producing:
 
 ### Dictionary entries
 
-The types `System.Collections.Generic.KeyValuePair<TKey, TValue>` and `System.Collections.DictionaryEntry` will automatically be serialized as a pair of elements: `<Key>` and `<Value>`. You can customize their element names:
+The types `System.Collections.Generic.KeyValuePair<TKey, TValue>` and `System.Collections.DictionaryEntry` will automatically be serialized as a pair of elements: `<Key>` and `<Value>`. You may customize the names of these elements like so:
 
 ```csharp
 XComponents.Component<XAutoCollections>().KeyName = "MyDictionaryKeyName";
