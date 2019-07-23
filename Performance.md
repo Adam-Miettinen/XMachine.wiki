@@ -1,6 +1,8 @@
+## Best practice
+
 Here are some best practices regarding performance.
 
-## XDomain
+### Use a single XDomain
 
 The biggest source of overhead in XMachine is the `XDomain` object, which stores (via `XNamer`) a mapping between `XName` objects and `Type` objects, plus a mapping between `Type` objects and `XType<T>` objects, the latter of which may contain several components each.
 
@@ -12,7 +14,7 @@ If you have finished all XML operations, or don't expect to use `XMachine` for a
 XDomain.Global = null;
 ```
 
-## XReader and XWriter
+### Discard XReader and XWriter
 
 `XReader` and `XWriter` are meant to represent a single read or write operation. Both `XReader` and `XWriter` can be instantiated and disposed of very quickly, so it is best to create them whenever needed and not persist them outside a short-lived local scope. Though it is possible to reuse `XReader` and `XWriter` across multiple operations, I advise against it.
 
