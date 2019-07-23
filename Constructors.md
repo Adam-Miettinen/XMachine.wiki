@@ -59,7 +59,7 @@ XProperty<Vector2F, float>
     x = vector.AddProperty(nameof(Vector2F.x), get: r => r.x),
     y = vector.AddProperty(nameof(Vector2F.y), get: r => r.y);
 
-rect.ConstructWith(x, y);
+vector.ConstructWith(x, y);
 ```
 
 ### Warning: circular references
