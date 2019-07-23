@@ -1,0 +1,1 @@
+XMachine and its components support custom exception handling. Rather than having every exception thrown, terminating the method stack until it is caught, you can choose to specify an exception handler (an `Action<Exception>`).
