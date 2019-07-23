@@ -1,18 +1,26 @@
-By default, XMachine will use only a public parameterless constructor to instantiate objects as they are read from XML. This restriction is customizable through the `XAutoConstructors` component. For example, to allow public, protected internal and internal constructors:
+By default, XMachine will use only a public parameterless constructor to instantiate objects as they are read from XML. If you are writing an assembly tagged with `XMachineAssemblyAttribute`, you can customize this restriction through a property on the attribute. For example, to allow for internal and protected internal constructors:
+
+```csharp
+[assembly: XMachineAssembly(ConstructorAccess = ConstructorAccess.Internal)]
+```
+
+For types not in `mscorlib` or in a tagged assembly, you can customize constructor access through the global `XAutoConstructors` component.
 
 ```csharp
 XComponents.Component<XAutoConstructors>().AccessIncluded = ConstructorAccess.Internal;
 ```
 
-For individual types, you can pass a custom `Func<T>` delegate as a constructor. This allows you to pass global arguments to a parametered constructor.
+## Constructors with parameters
+
+A simple form of construction with parameters can be achieved by passing a delegate to the `XConstructor` component.
 
 ```csharp
 XDomain.Global.Reflect<MyType>().Constructor(() => new MyType("anArgument", 42));
 ```
 
-## Constructors with parameters
+This allows you to construct objects with parameters as long as the values don't depend on serialized information about the object instance.
 
-XMachine supports constructors with parameters through the `XProperties<T>` component. You can direct a type to wait until some of its [properties](Properties) have been deserialized before constructing, then to pass those properties as arguments to a constructor. You can specify the constructor yourself, or XMachine will find one with parameters whose types and names match those of the specified properties. The matching routine ignores case, but you have to declare properties in the same order as they appear in the constructor definition.
+Constructors with instance-specific parameters are supported through methods on the `XProperties<T>` component. With these methods, you can direct a type to wait until some of its [properties](Properties) have been deserialized before constructing the object. The component will then pass those properties as arguments to a constructor. You can specify the constructor yourself or let XMachine find one with parameters whose types and names match those of the specified properties. The matching routine ignores case, but you have to declare properties in the same order as they appear in the constructor definition.
 
 ```csharp
 public class Account
@@ -24,12 +32,12 @@ public class Account
 }
 
 // To use the above constructor, call:
-XDomain.Global.Reflect<Account>().ConstructWith(x => x.Name);
-// Or:
 XDomain.Global.Reflect<Account>().ConstructWith(x => x.Name, (name) => new Account(name));
+// Or, because the name and order of parameters match, we can shorten this to:
+XDomain.Global.Reflect<Account>().ConstructWith(x => x.Name);
 ```
 
-You can combine the `ConstructWith` extension method with methods to add new properties. The following example serializes a 2D vector type, but any immutable object is serializable by this method.
+This means of constructing objects depends on constructor parameters being identical to one of the object's serialized properties. But you can combine the `ConstructWith` methods with methods that add new properties. The following example serializes a 2D vector type.
 
 ```csharp
 public readonly struct Vector2F
@@ -45,21 +53,19 @@ public readonly struct Vector2F
 ```
 
 ```csharp
-XType<Rect2F> rect = XDomain.Global.Reflect<Rect2F>();
+XType<Vector2F> vector = XDomain.Global.Reflect<Vector2F>();
 
-XProperty<Rect2F, float> 
-    x = rect.AddProperty("x", get: r => r.x),
-    y = rect.AddProperty("y", get: r => r.y);
+XProperty<Vector2F, float> 
+    x = vector.AddProperty(nameof(Vector2F.x), get: r => r.x),
+    y = vector.AddProperty(nameof(Vector2F.y), get: r => r.y);
 
 rect.ConstructWith(x, y);
 ```
 
-The automatic recognition of constructors with parameters is a pending feature.
-
 ### Warning: circular references
 
-Normally, XMachine can handle circular [references](References). An object `a` may reference `b`, and `b` may reference `a`, and both `a` and `b` can be serialized and deserialized as reference types.
+Normally, XMachine can handle circular [references](References). An object `a` may reference `b`, and `b` may reference `a`, and both `a` and `b` can be serialized and deserialized as reference types without a problem.
 
 However, constructors with parameters create an exception to this rule. If `a` references `b` as one of its constructor parameters, and `b` references `a` as one of its constructor parameters, neither `a` nor `b` can be constructed until the other has been constructed. In this case, a circular reference will make it impossible to deserialize `a` and `b`.
 
-A cautious best practice is to only use constructors that take simple objects as parameters, objects that do not themselves contain other reference-type objects.
+A cautious best practice is to only use constructors that take simple objects as parameters, where "simple" means an object that does not itself contain other reference-type objects.
