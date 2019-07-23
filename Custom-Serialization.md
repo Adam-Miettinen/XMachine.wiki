@@ -1,3 +1,5 @@
+XMachine provides two abstract options for custom serialization in addition to extending the functionality of the library through [components](Components). `XTexter<T>` is the simpler option, while `XBuilder<T>` is more elaborate and flexible. The `XmlTools` class also contains various useful methods for reading and writing primitive objects.
+
 ## XTexter
 
 For simple types, you can use an `XTexter` object to tell XMachine how to read and write them as strings. For example, take a simple 2D vector struct:
