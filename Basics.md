@@ -28,7 +28,7 @@ myCollectionOfObjects = XmlTools.ReadElementsFrom<MyType>("MyFile.xml");
 
 ## XDomain
 
-Behind the scenes, all of these static methods are making calls to an instance of `XDomain`. An `XDomain` is an object that maintains a mapping between XML element names, object types, and components that describe how to serialize those types.
+Behind the scenes, all of these static methods are making calls to an instance of `XDomain`. An `XDomain` is an object that maintains a mapping between XML element names, object types, and [components](Components) that describe how to serialize those types.
 
 In most situations, unless you want to serialize the same objects in very different ways, you can make do with a single instance of `XDomain`. A global instance can be accessed at `XDomain.Global` and is initialized the first time you access one of XMachine's methods.
 
@@ -38,7 +38,7 @@ An `XType<T>` is an object that describes how to serialize an object of type `T`
 
 Once reflected, the `XType<T>` is [assigned an element name](Type-Names) accessible by its readonly `Name` property. That name will also be unique within its `XDomain`.
 
-The rest of the functionality of `XType<T>` is contained in components. These are accessible directly through `XType<T>.Component<ComponentType>()` or through a number of useful extension methods described elsewhere.
+The rest of the functionality of `XType<T>` is handled by its components. These are accessible directly through `XType<T>.Component<ComponentType>()` or through a number of extension methods described elsewhere.
 
 ## XWriter and XReader
 
