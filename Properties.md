@@ -29,7 +29,13 @@ XmlTools.WriteTo(new MyType
 </MyType>
 ```
 
-By default, only properties with public get and set methods are recognized by XMachine, but you can customize this behaviour via the `XAutoProperties` component. For example, to include all properties that have a public get accessor and a public, protected internal or protected set accessor:
+By default, only properties with public get and set methods are recognized by XMachine, but you can modify this behaviour in an `XMachineAssemblyAttribute` tagged on your assembly. For example, if you want to design the types in your assembly around the assumption that properties with protected internal or protected set accessors will be serialized, you can write:
+
+```csharp
+[assembly: XMachineAssembly(PropertyAccess = PropertyAccess.ProtectedSet)]
+```
+
+For types that are not in `mscorlib` or an assembly tagged with `XMachineAssemblyAttribute`, you can change the permitted access levels through the global `XAutoProperties` component.
 
 ```csharp
 XComponents.Component<XAutoProperties>().PropertiesIncluded = PropertyAccess.ProtectedSet;
