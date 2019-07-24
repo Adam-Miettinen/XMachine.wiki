@@ -53,7 +53,7 @@ XDomain.Global.Reflect<MyType>().AddProperty(
     set: (x, val) => x.Age = val / 12);
 ```
 
-The new property doesn't have be a property in the C# sense; you can create a property that represents a field, a transformation of a property or field, or any other data you want to persist. To add a property for a field or property, you can abbreviate the code to:
+The new `XProperty` doesn't have be a property in the C# sense; you can create an `XProperty` that represents a field, a transformation of a property or field, or any other data you want to persist. To add an `XProperty` that represents an actual field or property, you can abbreviate the code to:
 
 ```csharp
 XDomain.Global.Reflect<MyType>().AddProperty(x => x.MyFieldOrProperty);
