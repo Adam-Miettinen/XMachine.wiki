@@ -47,17 +47,3 @@ public static void Rule<T>(XType<T> xType) where T : MyClass, IMyInterface
 [XTypeRule]
 public static void Rule<T,V>(XType<MyGenericType<T,V>> xType)
 ```
-
-## Runtime rules
-
-You can also add `XTypeRule` methods at runtime. Add these rules as early as possible, before you read or write any XML, because these rules will apply only to `XType<T>` objects generated after the rule has been registered.
-
-```csharp
-XComponents.Component<XTypeRules>().AddRule(
-    rule: (XType<Book> xType) => 
-    {
-        TimeSpan year = TimeSpan.FromDays(365);
-        xType.Property(x => x.LastCheckout).WriteIf = x => 
-            x.LastCheckout < DateTime.Now.Subtract(year));
-    });
-```
