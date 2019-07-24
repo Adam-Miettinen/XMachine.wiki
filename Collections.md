@@ -92,10 +92,10 @@ Would strip out the `<li>` elements, producing:
 <xml>
     <Array1.-Object->
         <MyTypeA>
-            // MyTypeA's XML
+            <!-- MyTypeA's XML -->
         </MyTypeA>
         <MyTypeB>
-            // MyTypeB's XML
+            <!-- MyTypeB's XML -->
         </MyTypeB>
     </Array1.-Object->
 </xml>
