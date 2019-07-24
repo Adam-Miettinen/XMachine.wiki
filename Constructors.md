@@ -52,8 +52,7 @@ public class Account
 
 ```csharp
 XType<Account> xType = XDomain.Global.Reflect<Account>();
-xType.AddProperty(x => x.Name);
-xType.ConstructWith(x => x.Name);
+xType.ConstructWith(xType.AddProperty(x => x.Name));
 ```
 
 ### Warning: circular references
