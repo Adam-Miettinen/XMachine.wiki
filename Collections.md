@@ -24,6 +24,7 @@ XmlTools.WriteToElements(new object[]
 Produces an XML file of:
 
 ```xml
+<?xml version="1.0" encoding="utf-8"?>
 <xml>
     <List.-String->
         <li>One</li>
@@ -87,6 +88,7 @@ XmlTools.WriteToElements(
 Would strip out the `<li>` elements, producing:
 
 ```xml
+<?xml version="1.0" encoding="utf-8"?>
 <xml>
     <Array1.-Object->
         <MyTypeA>
