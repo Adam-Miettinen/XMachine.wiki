@@ -20,6 +20,7 @@ XmlTools.WriteTo(new MyType
 ```
 
 ```xml
+<?xml version="1.0" encoding="utf-8"?>
 <MyType>
     <Name>MyName</Name>
     <Age>13.5</Age>
