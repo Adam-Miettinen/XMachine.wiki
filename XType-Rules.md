@@ -59,6 +59,5 @@ XComponents.Component<XTypeRules>().AddRule(
         TimeSpan year = TimeSpan.FromDays(365);
         xType.Property(x => x.LastCheckout).WriteIf = x => 
             x.LastCheckout < DateTime.Now.Subtract(year));
-    },
-    inherit: true);
+    });
 ```
