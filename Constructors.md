@@ -1,67 +1,59 @@
-By default, XMachine will use only a public parameterless constructor to instantiate objects as they are read from XML. If you are writing an assembly tagged with `XMachineAssemblyAttribute`, you can customize this restriction through a property on the attribute. For example, to allow for internal and protected internal constructors:
+XMachine will automatically select a constructor to use when deserializing objects from XML. Its preference is to use a public parameterless constructor.
+
+## Constructor access
+
+Non-public constructors are disabled by default. You can enable non-public constructors in two ways. First, if you are writing an assembly tagged with `XMachineAssemblyAttribute`, you can use the `ConstructorAccess` attribute property to set a minimum constructor access level. For example, to allow internal and protected internal constructors:
 
 ```csharp
 [assembly: XMachineAssembly(ConstructorAccess = ConstructorAccess.Internal)]
 ```
 
-For types not in `mscorlib` or in a tagged assembly, you can customize constructor access through the global `XAutoConstructors` component.
+Second, you can customize constructor access through the global `XAutoConstructors` component by setting the `AccessIncluded` property. This setting will only affect types defined in assemblies other than `mscorlib` and not tagged with `[XMachineAssembly]`.
 
 ```csharp
 XComponents.Component<XAutoConstructors>().AccessIncluded = ConstructorAccess.Internal;
 ```
 
-## Parameterized constructors
+## Delegate constructors
 
-A simple form of construction with parameters can be achieved by passing a delegate to the `XConstructor` component.
+You can manually assign a constructor method by passing a delegate to the `XConstructor` component. This method can be used to construct objects with parameterized constructors, as long as the arguments are not instance-specific.
 
 ```csharp
-XDomain.Global.Reflect<MyType>().Constructor(() => new MyType("anArgument", 42));
+XDomain.Global.Reflect<MyType>().Constructor(() => new MyType("aGlobalArgument", 42));
 ```
 
-This allows you to construct objects with parameters as long as the values don't depend on serialized information about the object instance.
+## Parameterized constructors
 
-Constructors with instance-specific parameters are supported through methods on the `XProperties<T>` component. With these methods, you can direct a type to wait until some of its [properties](Properties) have been deserialized before constructing the object. The component will then pass those properties as arguments to a constructor. You can specify the constructor yourself or let XMachine find one with parameters whose types and names match those of the specified properties. The matching routine ignores case, but you have to declare properties in the same order as they appear in the constructor definition.
+If XMachine cannot find an accessible parameterless constructor, it will attempt to find an accessible parameterized constructor, matching the parameters of the constructor by name and type to the object's serializable properties.
+
+For example, the following class's constructor would be automatically recognized. (Note that the matching of parameter and property names ignores case.)
 
 ```csharp
 public class Account
 {
-    public MyType(string name) => Name = name;
+    public Account(string name) => Name = name;
 
     public string Name { get; set; }
     public double Balance { get; set; }
 }
-
-// To use the above constructor, call:
-XDomain.Global.Reflect<Account>().ConstructWith(x => x.Name, (name) => new Account(name));
-// Or, because the name and order of parameters match, we can shorten this to:
-XDomain.Global.Reflect<Account>().ConstructWith(x => x.Name);
 ```
 
-This method lets you use any constructor as long as the parameters are identical to one of the object's serialized properties. For even more flexibility, you can combine the `ConstructWith` method above with methods that add new properties. For example, if you had the `struct` type below:
+You can manually instruct XMachine to use a parameterized constructor through the `ConstructWith` methods on the `XProperties<T>` component. This lets you use properties that were not automatically assigned when the type was reflected, such as fields or inaccessible properties. For example, if the `Account.Name` property were readonly, you would write:
 
 ```csharp
-public readonly struct Vector2F
+public class Account
 {
-    public readonly float X, Y;
+    public Account(string name) => Name = name;
 
-    public Vector2F(float x, float y)
-    {
-        this.x = x;
-        this.y = y;
-    }
+    public string Name { get; }
+    public double Balance { get; set; }
 }
 ```
 
-`ConstructWith` would not suffice to deserialize this object, because `x` and `y` are fields and are therefore not automatically written to XML. The solution is to add new properties representing `x` and `y`. The extension method to do this is very simple:
-
 ```csharp
-XType<Vector2F> vectorType = XDomain.Global.Reflect<Vector2F>();
-
-XProperty<Vector2F, float> 
-    x = vectorType.AddProperty(v => v.X),
-    y = vectorType.AddProperty(v => v.Y);
-
-vectorType.ConstructWith(x, y);
+XType<Account> xType = XDomain.Global.Reflect<Account>();
+xType.AddProperty(x => x.Name);
+xType.ConstructWith(x => x.Name);
 ```
 
 ### Warning: circular references
