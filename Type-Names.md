@@ -17,4 +17,4 @@ XDomain.Global = new XDomain(namer);
 
 As an alternative to customizing `XNamer` at runtime, the `[XName]` attribute is provided as a markup option to override the default mapping of types to element names. It can be applied to types and to properties. The default `XName` used by XMachine will be replaced by the one specified in the attribute's constructor's `name` parameter.
 
-XMachine will also recognize two of the existing ways to override names in .NET: `[XmlType]` and `[XmlAttribute]`.
+XMachine also recognizes two of the existing ways to override names in .NET serialization: `[XmlType]` and `[XmlAttribute]`.
