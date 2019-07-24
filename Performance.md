@@ -6,9 +6,9 @@ Here are some best practices regarding performance.
 
 The biggest source of overhead in XMachine is the `XDomain` object, which stores (via `XNamer`) a mapping between `XName` objects and `Type` objects, plus a mapping between `Type` objects and `XType<T>` objects, the latter of which may contain several components each.
 
-I recommend using only a single instance of `XDomain`. The `XDomain.Global` property exists for this purpose; an instance will be initialized the first time you call a method from an XMachine class. The methods in `XDomain` are thread-safe, so you can share your single instance of `XDomain` across multiple threads.
+I recommend using only a single instance of `XDomain`. The `XDomain.Global` property exists for this purpose; an instance will be initialized the first time you try to serialize anything. The methods in `XDomain` are thread-safe, so you can share your single instance of `XDomain` across multiple threads.
 
-If you have finished all XML operations, or don't expect to use `XMachine` for a significant amount of time and want to free up a bit of memory, you can make the global instance eligible for garbage collection with:
+If you have finished all XML operations, or don't expect to use `XMachine` for a significant amount of time and want to free up a bit of memory, you can make the global instance eligible for garbage collection by calling:
 
 ```csharp
 XDomain.Global = null;
