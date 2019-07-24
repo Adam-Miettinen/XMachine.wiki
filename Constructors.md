@@ -58,8 +58,8 @@ public readonly struct Vector2F
 XType<Vector2F> vectorType = XDomain.Global.Reflect<Vector2F>();
 
 XProperty<Vector2F, float> 
-    x = vectorType.AddProperty(name: nameof(Vector2F.x), get: r => r.x),
-    y = vectorType.AddProperty(name: nameof(Vector2F.y), get: r => r.y);
+    x = vectorType.AddProperty(name: nameof(Vector2F.x), get: v => v.x),
+    y = vectorType.AddProperty(name: nameof(Vector2F.y), get: v => v.y);
 
 vectorType.ConstructWith(x, y);
 ```
