@@ -70,7 +70,7 @@ For example, to censor the `MyType.Name` property when `MyType.Age < 18`, you ca
 XDomain.Global.Reflect<MyType>().Property(x => x.Name).WriteIf = (x) => x.Age >= 18;
 ```
 
-The `WriteAs` property lets you change whether properties are written as elements (the default), attributes, or inner element text either.
+The `WriteAs` property lets you change whether properties are written as elements, attributes, or inner element text. (By default, all properties are written as elements.)
 
 ```csharp
 XDomain.Global.Reflect<MyType>().Property(x => x.Name).WriteAs = 
