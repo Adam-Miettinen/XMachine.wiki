@@ -85,54 +85,35 @@ Reading is more complex because of the possibility of backward and circular refe
 
 To help you program around that, both `IXReadOperation` and `ObjectBuilder<T>` let you schedule tasks for later completion. The following example illustrates this pattern.
 
-Suppose we have a `Tuple<T1>` singleton type with a single readonly property, `Item1`. Tuple serialization is automatically supported by XMachine, but if we want to build our own method using `XBuilder<T>`, it might look like this:
+In the above example of `Shelf`, `Book` might be a reference type, meaning that a call to `IXReadOperation.Read` might not complete until the definition of the `Book` object is found later in the document. The way to deserialize a `Shelf` is something like this:
 
 ```csharp
-protected override void OnBuild(XType<Tuple<T1>> xType, IXReadOperation reader, 
-    XElement element, ObjectBuilder<Tuple<T1>> objectBuilder)
+protected override void OnBuild(XType<Shelf> xType, IXReadOperation reader, 
+    XElement element, ObjectBuilder<Shelf> objectBuilder)
 {
-    // Ask that the sub-element Item1 be read as an object of type T1
-    reader.Read<T1>(element.Element("Item1"), value =>
+    // Set up to read books
+    IEnumerable<XElement> bookElements = element.Elements();
+    Book[] books = new Book[bookElements.Count()];
+
+    // Ask the reader to start reading
+    int i = 0;
+    foreach (XElement el in bookElements)
     {
-        // This task is run once the read operation completes
-        objectBuilder.Object = new Tuple(value);
+        int idx = i++;
+        reader.Read<Book>(el, book =>
+        {
+            books[idx] = book;
+            return true;
+        });
+    }
 
-        // Return true to mark this task as complete
-        return true;
-    });
-}
-```
-
-And for a more complicated example, consider `Tuple<T1,T2>`.
-
-```csharp
-protected override void OnBuild(XType<Tuple<T1,T2>> xType, IXReadOperation reader, 
-    XElement element, ObjectBuilder<Tuple<T1,T2>> objectBuilder)
-{
-    // Create variables for capture that store whether the read operations have finished
-    bool read1 = false, read2 = false;
-    T1 item1 = default;
-    T2 item2 = default;
-
-    // Ask the reader to read Item1 and Item2 from sub-elements
-    reader.Read<T1>(element.Element("Item1"), value =>
-    {
-        item1 = value;
-        return found1 = true;
-    });
-
-    reader.Read<T2>(element.Element("Item2"), value =>
-    {
-        item2 = value;
-        return found2 = true;
-    });
-
-    // Schedule the object builder to construct the Tuple once both values are read
+    // Schedule the object builder to construct the Shelf once all the 
+    // books have been read
     objectBuilder.AddTask(() =>
     {
-        if (found1 && found2)
+        if (books.All(x => x != null))
         {
-            objectBuilder.Object = new Tuple<T1, T2>(item1, item2);
+            objectBuilder.Object = new Shelf(books);
             return true;
         }
         return false;
