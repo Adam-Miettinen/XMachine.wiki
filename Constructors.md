@@ -42,7 +42,7 @@ This method lets you use any constructor as long as the parameters are identical
 ```csharp
 public readonly struct Vector2F
 {
-    public readonly float x, y;
+    public readonly float X, Y;
 
     public Vector2F(float x, float y)
     {
@@ -52,14 +52,14 @@ public readonly struct Vector2F
 }
 ```
 
-`ConstructWith` would not suffice to deserialize this object, because the `x` and `y` fields would not be automatically written to XML. The solution is to add new properties:
+`ConstructWith` would not suffice to deserialize this object, because `x` and `y` are fields and are therefore not automatically written to XML. The solution is to add new properties representing `x` and `y`. The extension method to do this is very simple:
 
 ```csharp
 XType<Vector2F> vectorType = XDomain.Global.Reflect<Vector2F>();
 
 XProperty<Vector2F, float> 
-    x = vectorType.AddProperty(name: nameof(Vector2F.x), get: v => v.x),
-    y = vectorType.AddProperty(name: nameof(Vector2F.y), get: v => v.y);
+    x = vectorType.AddProperty(v => v.X),
+    y = vectorType.AddProperty(v => v.Y);
 
 vectorType.ConstructWith(x, y);
 ```
