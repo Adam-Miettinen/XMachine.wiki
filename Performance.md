@@ -4,7 +4,7 @@ Here are some best practices regarding performance.
 
 ### Use a single XDomain
 
-The biggest source of overhead in XMachine is the `XDomain` object, which stores (via `XNamer`) a mapping between `XName` objects and `Type` objects, plus a mapping between `Type` objects and `XType<T>` objects, the latter of which may contain several components each.
+The biggest source of overhead in XMachine is the `XDomain` object, which stores (via `XNamer`) [a mapping](Names) between `XName` objects and `Type` objects, plus a mapping between `Type` objects and `XType<T>` objects, the latter of which may contain several [components](Components) each.
 
 I recommend using only a single instance of `XDomain`. The `XDomain.Global` property exists for this purpose; an instance will be initialized the first time you try to serialize anything. The methods in `XDomain` are thread-safe, so you can share your single instance of `XDomain` across multiple threads.
 
