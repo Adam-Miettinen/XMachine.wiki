@@ -37,7 +37,7 @@ XDomain.Global.Reflect<Account>().ConstructWith(x => x.Name, (name) => new Accou
 XDomain.Global.Reflect<Account>().ConstructWith(x => x.Name);
 ```
 
-This means of constructing objects depends on constructor parameters being identical to one of the object's serialized properties. But you can combine the `ConstructWith` methods with methods that add new properties. The following example serializes a 2D vector type.
+This method lets you use any constructor as long as the parameters are identical to one of the object's serialized properties. For even more flexibility, you can combine the `ConstructWith` method above with methods that add new properties. For example, if you had the `struct` type below:
 
 ```csharp
 public readonly struct Vector2F
@@ -52,14 +52,16 @@ public readonly struct Vector2F
 }
 ```
 
+`ConstructWith` would not suffice to deserialize this object, because the `x` and `y` fields would not be automatically written to XML. The solution is to add new properties:
+
 ```csharp
-XType<Vector2F> vector = XDomain.Global.Reflect<Vector2F>();
+XType<Vector2F> vectorType = XDomain.Global.Reflect<Vector2F>();
 
 XProperty<Vector2F, float> 
-    x = vector.AddProperty(nameof(Vector2F.x), get: r => r.x),
-    y = vector.AddProperty(nameof(Vector2F.y), get: r => r.y);
+    x = vectorType.AddProperty(name: nameof(Vector2F.x), get: r => r.x),
+    y = vectorType.AddProperty(name: nameof(Vector2F.y), get: r => r.y);
 
-vector.ConstructWith(x, y);
+vectorType.ConstructWith(x, y);
 ```
 
 ### Warning: circular references
