@@ -52,7 +52,7 @@ XDomain.Global.Reflect<MyType>().AddProperty(
     set: (x, val) => x.Age = val / 12);
 ```
 
-The new property doesn't have be a property in the C# sense; you can create a property that represents a field, a transformation of a property or field, or any other data you want to persist!
+The new property doesn't have be a property in the C# sense; you can create a property that represents a field, a transformation of a property or field, or any other data you want to persist.
 
 ## Customizing Properties
 
