@@ -10,7 +10,7 @@ For types not in `mscorlib` or in a tagged assembly, you can customize construct
 XComponents.Component<XAutoConstructors>().AccessIncluded = ConstructorAccess.Internal;
 ```
 
-## Constructors with parameters
+## Parameterized constructors
 
 A simple form of construction with parameters can be achieved by passing a delegate to the `XConstructor` component.
 
@@ -68,6 +68,6 @@ vectorType.ConstructWith(x, y);
 
 Normally, XMachine can handle circular [references](References). An object `a` may reference `b`, and `b` may reference `a`, and both `a` and `b` can be serialized and deserialized as reference types without a problem.
 
-However, constructors with parameters create an exception to this rule. If `a` references `b` as one of its constructor parameters, and `b` references `a` as one of its constructor parameters, neither `a` nor `b` can be constructed until the other has been constructed. In this case, a circular reference will make it impossible to deserialize `a` and `b`.
+However, parameterized constructors create an exception to this rule. If `a` references `b` as one of its constructor parameters, and `b` references `a` as one of its constructor parameters, neither `a` nor `b` can be constructed until the other has been constructed. In this case, a circular reference will make it impossible to deserialize `a` and `b`.
 
 A cautious best practice is to only use constructors that take simple objects as parameters, where "simple" means an object that does not itself contain other reference-type objects.
