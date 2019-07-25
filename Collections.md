@@ -74,13 +74,15 @@ Like all components, you can disable or remove the `XAutoCollections` and `XColl
 ### Items as elements
 
 ```csharp
-XDomain.Global.Reflect<MyCollectionType>().Collection().ItemsAsElements = true;
+XDomain.Global.Reflect<MyCollectionType>().Collection()
+    .ItemsAsElements = true;
 ```
 
 The above call will disable element wrapping for a collection type, similar to applying `[XmlElement]` to a property. This is mainly an aesthetic choice. For example:
 
 ```csharp
-XDomain.Global.Reflect<object[]>().Collection().ItemsAsElements = true;
+XDomain.Global.Reflect<object[]>().Collection()
+    .ItemsAsElements = true;
 
 XmlTools.WriteToElements(
     new object[] { new MyTypeA(), new MyTypeB() }, 
