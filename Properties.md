@@ -73,7 +73,8 @@ Each property is represented by an `XProperty<T, TProperty>` object that can be 
 For example, to censor the `MyType.Name` property when `MyType.Age < 18`, you can use the `WriteIf` property, which accepts a `Predicate<T>`.
 
 ```csharp
-XDomain.Global.Reflect<MyType>().Property(x => x.Name).WriteIf = (x) => x.Age >= 18;
+XDomain.Global.Reflect<MyType>().Property(x => x.Name)
+    .WriteIf = (x) => x.Age >= 18;
 ```
 
 The `WriteAs` property lets you change whether properties are written as elements, attributes, or inner element text. (By default, all properties are written as elements.)
