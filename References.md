@@ -2,7 +2,7 @@ You can make your XML smaller and more readable by allowing large objects to be 
 
 To enable references, you must supply an `XIdentifier<TType, TId>` object that generates unique IDs of type `TId` for objects of your reference type `TType`. These can be constructed from any delegate of type `Func<TType, TId>`, where `TType` must be a reference type.
 
-Writing with references is essential if the objects you are serializing contain circular references to each other. If those references can't be written in a simple form, the objects will keep trying to duplicate each other, writing an infinite tree of XML!
+Writing with references is essential if you are serializing objects that contain circular references to one another. If those references can't be abbreviated, the objects will keep trying to duplicate each other and get stuck in an infinite loop.
 
 ## Identifiers
 
