@@ -1,4 +1,4 @@
-XMachine uses a component-based framework on all its major classes. You can add custom components to several classes:
+XMachine uses a component-based pattern on several of its core classes.
 
 * The `XType<T>` class accepts `XTypeComponent<T>`,
 * The `XReader` class accepts `XReaderComponent`, 
