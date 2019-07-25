@@ -11,7 +11,8 @@ Non-public constructors are disabled by default. You can enable non-public const
 Second, you can customize constructor access through the global `XAutoConstructors` component by setting the `AccessIncluded` property. This setting will only affect types defined in assemblies other than `mscorlib` and not tagged with `[XMachineAssembly]`.
 
 ```csharp
-XComponents.Component<XAutoConstructors>().AccessIncluded = ConstructorAccess.Internal;
+XComponents.Component<XAutoConstructors>().AccessIncluded = 
+    ConstructorAccess.Internal;
 ```
 
 ## Delegate constructors
@@ -19,7 +20,8 @@ XComponents.Component<XAutoConstructors>().AccessIncluded = ConstructorAccess.In
 You can manually assign a constructor method by passing a delegate to the `XConstructor` component. This method can be used to construct objects with parameterized constructors, as long as the arguments are not instance-specific.
 
 ```csharp
-XDomain.Global.Reflect<MyType>().Constructor(() => new MyType("aGlobalArgument", 42));
+XDomain.Global.Reflect<MyType>().Constructor(() => 
+    new MyType("aGlobalArgument", 42));
 ```
 
 ## Parameterized constructors
