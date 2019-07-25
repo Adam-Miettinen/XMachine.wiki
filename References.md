@@ -29,7 +29,9 @@ MyReferenceType obj = new MyReferenceType()
    Description = "A lengthy description that I would rather not serialize more than once."
 };
 
-XmlTools.WriteToElements(new MyReferenceType[] { obj, obj, obj }, "MyFile.xml");
+XmlTools.WriteToElements(
+    new MyReferenceType[] { obj, obj, obj }, 
+    "MyFile.xml");
 ```
 
 This will produce XML of:
@@ -48,7 +50,7 @@ This will produce XML of:
 
 ### Local Identifiers
 
-An identifier registered with `XComponents.Identify` will be used by every `XReader` and `XWriter` in every `XDomain`. To register an identifier for a single read or write operation, use the static/extension `ReadWith` and `WriteWith` methods.
+An identifier registered with `XComponents.Identify` will be used by every `XReader` and `XWriter` in every `XDomain`. To register an identifier for a single read or write operation, use the `ReadWith` and `WriteWith` methods.
 
 ```csharp
 XmlTools.WriteWith((MyReferenceType x) => x.Name)
