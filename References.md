@@ -1,6 +1,6 @@
 You can make your XML smaller and more readable by allowing large objects to be written as references. This means they will be fully serialized into XML only once: all other references to them will be shrunk down to another, more compact object (its ID).
 
-To enable references, you must supply an `XIdentifier<TType, TId>` object that generates unique IDs of type `TId` for objects of your reference type `TType`. These can be constructed from any delegate of type `Func<TType, TId>`, where both `TType` and `TId` are reference types.
+To enable references, you must supply an `XIdentifier<TType, TId>` object that generates unique IDs of type `TId` for objects of your reference type `TType`. These can be constructed from any delegate of type `Func<TType, TId>`, where `TType` must be a reference type.
 
 Writing with references is essential if the objects you are serializing contain circular references to each other. If those references can't be written in a simple form, the objects will keep trying to duplicate each other, writing an infinite tree of XML!
 
@@ -19,7 +19,7 @@ public class MyReferenceType
 You can supply a delegate to act as an `XIdentifier<MyReferenceType, string>` by calling:
 
 ```csharp
-XComponents.Identify((MyReferenceType x) => x.Name);
+XmlTools.Identify((MyReferenceType x) => x.Name);
 ```
 
 Once you make this call, XMachine will no longer write duplicate instances of `MyReferenceType` if they have the same ID, and IDs will be assigned from the `Name` property.
@@ -52,7 +52,7 @@ This will produce XML of:
 
 ### Local Identifiers
 
-An identifier registered with `XComponents.Identify` will be used by every `XReader` and `XWriter` in every `XDomain`. To register an identifier for a single read or write operation, use the `ReadWith` and `WriteWith` methods.
+An identifier registered with `XmlTools.Identify` will be used by every `XReader` and `XWriter` in every `XDomain`. To register an identifier for a single read or write operation, use the `ReadWith` and `WriteWith` methods.
 
 ```csharp
 XmlTools.WriteWith((MyReferenceType x) => x.Name)
