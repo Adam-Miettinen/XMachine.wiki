@@ -40,7 +40,8 @@ The generic method will be recognized and applied as long as the method's generi
 
 ```csharp
 [XTypeRule]
-public static void Rule<T,V>(XType<MyGenericType<T,V>> xType) where T : MyClass, IMyInterface
+public static void Rule<T,V>(XType<MyGenericType<T,V>> xType) 
+    where T : MyClass, IMyInterface
 ```
 
 But this signature would not:
