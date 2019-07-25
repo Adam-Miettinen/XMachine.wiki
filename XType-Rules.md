@@ -36,14 +36,16 @@ public static void DerivedBookRule<T>(XType<T> xType) where T : Book
 }
 ```
 
-Methods with complex generic signatures might not be recognized properly, but at least the following signatures are supported:
+The generic method will be recognized and applied as long as the method's generic type parameters are recoverable from the parameters alone. For example, the following signature would work:
 
 ```csharp
 [XTypeRule]
-public static void Rule<T>(XType<T> xType) where T : MyClass, IMyInterface
+public static void Rule<T,V>(XType<MyGenericType<T,V>> xType) where T : MyClass, IMyInterface
 ```
 
+But this signature would not:
+
 ```csharp
 [XTypeRule]
-public static void Rule<T,V>(XType<MyGenericType<T,V>> xType)
+public static void Rule<T,V>(XType<T> xType) where T : V
 ```
