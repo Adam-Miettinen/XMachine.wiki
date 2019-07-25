@@ -39,7 +39,8 @@ By default, only properties with public get and set methods are recognized by XM
 For types that are not in `mscorlib` or an assembly tagged with `XMachineAssemblyAttribute`, you can change the permitted access levels through the global `XAutoProperties` component.
 
 ```csharp
-XComponents.Component<XAutoProperties>().PropertiesIncluded = PropertyAccess.ProtectedSet;
+XComponents.Component<XAutoProperties>().PropertiesIncluded = 
+    PropertyAccess.ProtectedSet;
 ```
 
 ## Adding Properties
