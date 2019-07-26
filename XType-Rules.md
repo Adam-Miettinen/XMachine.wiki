@@ -40,11 +40,11 @@ The generic method will be recognized and applied as long as the method's generi
 
 ```csharp
 [XTypeRule]
-public static void Rule<T,V>(XType<MyGenericType<T,V>> xType) 
-    where T : MyClass, IMyInterface
+public static void MyDictionaryRule<TKey,TValue>(XType<Dictionary<TKey,TValue>> xType) 
+    where TKey : IMyInterface
 ```
 
-But this signature would not work, because `V` cannot be determined from `xType`:
+But the signature below would not work, because `V` cannot be determined from `xType`:
 
 ```csharp
 [XTypeRule]
