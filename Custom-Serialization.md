@@ -83,7 +83,7 @@ XDomain.Global.Reflect<Shelf>().Builder(new ShelfBuilder());
 
 Reading is more complex because of the possibility of backward and circular references. Objects you request that `IXReadOperation` deserialize might not be available right away: their construction might be delayed as they wait for the object to which they refer to be read from later in the XML document.
 
-To help you program around that, both `IXReadOperation` and `ObjectBuilder<T>` let you schedule tasks for later completion. The following example illustrates this pattern.
+To help you program around that, IXReadOperation` lets you schedule tasks for later completion. The following example illustrates this pattern.
 
 In the above example of `Shelf`, `Book` might be a reference type, meaning that a call to `IXReadOperation.Read` might not complete until the definition of the `Book` object is found later in the document. The way to deserialize a `Shelf` is something like this:
 
@@ -107,9 +107,9 @@ protected override void OnBuild(XType<Shelf> xType, IXReadOperation reader,
         });
     }
 
-    // Schedule the object builder to construct the Shelf once all the 
+    // Schedule the reader to construct the Shelf once all the 
     // books have been read
-    objectBuilder.AddTask(() =>
+    reader.AddTask(this, () =>
     {
         if (books.All(x => x != null))
         {
