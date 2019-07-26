@@ -36,7 +36,7 @@ public static void DerivedBookRule<T>(XType<T> xType) where T : Book
 }
 ```
 
-The generic method will be recognized and applied as long as the method's generic type parameters are recoverable from the method arguments alone. For example, the following signature would work, because both `T` and `V` can be determined from the `xType` argument.
+The generic method will be recognized and applied as long as the method's generic type parameters are recoverable from the method arguments alone. For example, the following signature would work, because both `TKey` and `TValue` can be determined from the `xType` argument.
 
 ```csharp
 [XTypeRule]
