@@ -1,9 +1,10 @@
-XMachine automatically supports serialization and deserialization for arrays of any rank, and for a variety of types that implement `IEnumerable`. The supported collection types are:
+XMachine automatically supports serialization and deserialization for a variety of types that implement `IEnumerable`. The supported collection types are:
 
-* Full implementations of `IDictionary<TKey, TValue>`
-* Full implementations of `IDictionary`
-* Full implementations of `ICollection<T>`
-* Full implementations of `IList`
+* Arrays of any rank, including jagged arrays and arrays with non-zero lower bounds.
+* Implementations of `IDictionary<TKey, TValue>` with WAI `ContainsKey`, `Add` and indexer `set` accessor.
+* Implementations of `IDictionary` with WAI `Contains`, `Add` and indexer `set` accessor.
+* Implementations of `ICollection<T>` with WAI `Add`.
+* Implementations of `IList` with WAI `Add`.
 * `Queue<T>`
 * `Stack<T>`
 * `ReadOnlyDictionary<TKey, TValue>`
@@ -26,17 +27,17 @@ Produces an XML file of:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
-    <List.-String->
+    <List.-string->
         <li>One</li>
         <li>Two</li>
-    </List.-String->
+    </List.-string->
 
-    <Array1.-Int32->
+    <Array1.-int->
         <li>1</li>
         <li>2</li>
-    </Array1.-Int32->
+    </Array1.-int->
 
-    <Dictionary.-String_Int32->
+    <Dictionary.-string_int->
         <li>
             <Key>One</Key>
             <Value>1</Key>
@@ -45,7 +46,7 @@ Produces an XML file of:
             <Key>Two</Key>
             <Value>2</Key>
         </li>
-    </Dictionary.-String_Int32->
+    </Dictionary.-string_int->
 </xml>
 ```
 
@@ -94,14 +95,14 @@ Would strip out the `<li>` elements, producing:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <xml>
-    <Array1.-Object->
+    <Array1.-object->
         <MyTypeA>
             <!-- MyTypeA's XML -->
         </MyTypeA>
         <MyTypeB>
             <!-- MyTypeB's XML -->
         </MyTypeB>
-    </Array1.-Object->
+    </Array1.-object->
 </xml>
 ```
 
