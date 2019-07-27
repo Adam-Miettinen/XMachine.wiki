@@ -1,10 +1,10 @@
 You can make your XML smaller and more readable by allowing large objects to be written as references. This means they will be fully serialized into XML only once: all other references to them will be shrunk down to another, more compact object (its ID).
 
-To enable references, you must supply an `XIdentifier<TType, TId>` object that generates unique IDs of type `TId` for objects of your reference type `TType`. These can be constructed from any delegate of type `Func<TType, TId>`, where `TType` must be a reference type.
-
 Writing with references is essential if you are serializing objects that contain circular references to one another. If those references can't be abbreviated, the objects will keep trying to duplicate each other and get stuck in an infinite loop.
 
 ## Identifiers
+
+To enable references, you must supply an `XIdentifier<TType, TId>` object that generates unique IDs of type `TId` for objects of your reference type `TType`. These can be constructed from any delegate of type `Func<TType, TId>`, where `TType` must be a reference type.
 
 For a type `MyReferenceType`:
 
@@ -49,6 +49,12 @@ This will produce XML of:
     <MyReferenceType>ReferenceObject</MyReferenceType>
 </xml>
 ```
+
+
+
+The reference object type `TType` must be an object that is passed by a reference -- that is, not a primitive like `long` or a struct like `KeyValuePair<TKey,TValue>`. It must also not have a registered `XTexter<TType>` component (see [Custom Serialization](Custom-Serialization)).
+
+Conversely, your ID objects of type `TId` need to have an `XTexter<TId>` so they can be written as simple text. All of the primitive types (`string`, `int`, etc.) plus `Guid` have built-in texters.
 
 ### Local Identifiers
 
