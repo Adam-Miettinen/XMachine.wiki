@@ -50,3 +50,21 @@ But the signature below would not work, because `V` cannot be determined from `x
 [XTypeRule]
 public static void Rule<T,V>(XType<T> xType) where T : V
 ```
+
+## Runtime rules
+
+You can also add and remove rules at runtime using the `XTypeRules` component. Methods passed at runtime don't have to be static, letting you do something like this:
+
+```csharp
+public class MyType
+{
+    public void InstanceXRule(XType<MyType> xType)
+    {
+        // ...
+    }
+}
+```
+```csharp
+MyType obj = new MyType();
+XComponents.Component<XTypeRules>().Add(x => obj.InstanceXRule(x));
+```
