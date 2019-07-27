@@ -24,4 +24,4 @@ Acquiring an `XReader` or `Writer` from an `XDomain` or an extension method is a
 
 ### Ignore unused assemblies
 
-The `XmlTools.Ignore(Assembly)` method can be used to prevent XMachine from scanning types in the given assembly. Call this method early, before accessing any instance of `XDomain`, reading or writing anything, or performing any other customizations.
+The `XmlTools.Ignore(Assembly)` method can be used to prevent XMachine from scanning types in the given assembly. Call this method early, before you acccess any instance of `XDomain`, read or write anything, or perform any other customizations.
