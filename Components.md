@@ -15,10 +15,18 @@ public abstract class XTypeComponent<T> : IXComponent
     protected virtual void OnInitialized(XType<T> xType) {}
 
     protected virtual bool OnRead(XType<T> xType, IXReadOperation reader, 
-        XElement element, Type expectedType, out T result) {}
+        XElement element, out T result)
+    {
+        result = default;
+        return false;
+    }
 
     protected virtual bool OnRead(XType<T> xType, IXReadOperation reader, 
-        XAttribute attribute, Type expectedType, out T result) {}
+        XAttribute attribute, out T result)
+    {
+        result = default;
+        return false;
+    }
 
     protected virtual void OnBuild(XType<T> xType, IXReadOperation reader, 
         XElement element, ObjectBuilder<T> objectBuilder) {}
@@ -45,17 +53,12 @@ The `XReaderComponent` class plugs into an instance of `XReader` to extend its f
 public abstract class XReaderComponent : IXComponent
 {
     protected virtual bool OnRead(IXReadOperation reader, XElement element, 
-        Type expectedType, Func<object, bool> assign, out Func<bool> task) {}
+        Func<object, bool> assign) => false;
 
     protected virtual bool OnRead(IXReadOperation reader, XAttribute attribute, 
-        Type expectedType, Func<object, bool> assign, out Func<bool> task)
-    {
-        task = null;
-        return false;
-    }
+        Func<object, bool> assign) => false;
 
-    protected virtual void OnSubmit(IXReadOperation reader, object obj, 
-        out Func<bool> task) => task = null;
+    protected virtual void OnSubmit(IXReadOperation reader, object obj) {}
 }
 ```
 
