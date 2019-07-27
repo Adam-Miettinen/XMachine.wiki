@@ -21,3 +21,7 @@ XDomain.Global = null;
 The main performance concern here is that, if you have identified any types to be [serialized by reference](References), then `XReader` and `XWriter` will maintain pointers to all the reference-type objects (and their assigned IDs) that they have encountered so far. This will prevent garbage collection of those objects. This might be desirable in specific use cases, but not in the usual case.
 
 Acquiring an `XReader` or `Writer` from an `XDomain` or an extension method is a thread-safe operation, but beware that the methods of `XReader` and `XWriter` themselves are not thread-safe. Each read or write operation should be conducted on a single thread.
+
+### Ignore unused assemblies
+
+The `XmlTools.Ignore(Assembly)` method can be used to prevent XMachine from scanning types in the given assembly. Call this method early, before accessing any instance of `XDomain`, reading or writing anything, or performing any other customizations.
