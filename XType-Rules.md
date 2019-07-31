@@ -40,7 +40,7 @@ Or to apply a general rule to types implementing `IDictionary<,>`, you could wri
 
 ```csharp
 [XTypeRule]
-public static void MyDictionaryRule<TDictionary, TKey,TValue>(XType<TDictionary> xType) 
+public static void MyDictionaryRule<TDictionary, TKey, TValue>(XType<TDictionary> xType) 
     where TDictionary : IDictionary<TKey, TValue>
 {
     // ...
