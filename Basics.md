@@ -19,8 +19,6 @@ MyType obj = (MyType)XmlTools.ReadFrom("MyFile.xml");
 You can read and write collections of objects as the child elements of a file's root element with:
 
 ```csharp
-IEnumerable<MyType> myCollectionOfObjects;
-
 XmlTools.WriteToElements(myCollectionOfObjects, "MyFile.xml");
 
 myCollectionOfObjects = XmlTools.ReadElementsFrom<MyType>("MyFile.xml");
