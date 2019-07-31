@@ -36,24 +36,20 @@ public static void DerivedBookRule<T>(XType<T> xType) where T : Book
 }
 ```
 
-The generic method will be recognized and applied as long as the method's generic type parameters are recoverable from the method arguments alone. For example, the following signature would work, because both `TKey` and `TValue` can be determined from the `xType` argument.
+Or to apply a general rule to types implementing `IDictionary<,>`, you could write:
 
 ```csharp
 [XTypeRule]
-public static void MyDictionaryRule<TKey,TValue>(XType<Dictionary<TKey,TValue>> xType) 
-    where TKey : IMyInterface
-```
-
-But the signature below would not work, because `V` cannot be determined from `xType`:
-
-```csharp
-[XTypeRule]
-public static void Rule<T,V>(XType<T> xType) where T : V
+public static void MyDictionaryRule<TDictionary, TKey,TValue>(XType<TDictionary> xType) 
+    where TDictionary : IDictionary<TKey, TValue>
+{
+    // ...
+}
 ```
 
 ## Runtime rules
 
-You can also add and remove rules at runtime using the `XTypeRules` component. Methods passed at runtime don't have to be static, letting you do something like this:
+You can add and remove rules at runtime through the `XTypeRules` component. Methods passed at runtime don't have to be static, letting you do something like this:
 
 ```csharp
 public class MyType
@@ -68,3 +64,5 @@ public class MyType
 MyType obj = new MyType();
 XComponents.Component<XTypeRules>().Add(x => obj.InstanceXRule(x));
 ```
+
+Runtime rules can be generic as well, but when you pass them as method expressions to the `Add` method you have to pass a constructed version of the method. (XMachine will back out the generic method definition for you.)
