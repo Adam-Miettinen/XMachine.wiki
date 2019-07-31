@@ -71,6 +71,19 @@ IEnumerable<object> deserializedObjects = XmlTools
     .ReadElementsFrom("MyFile.xml");
 ```
 
+### XCompositeIdentifier
+
+If you have several `XIdentifier` instances you want to pass to an `XReader` or `XWriter`, you can combine them into an `XCompositeIdentifier`.
+
+```csharp
+XCompositeIdentifier identifier = new XCompositeIdentifier();
+identiifer.Identify((MyType x) => x.Id);
+identifier.Identify((AnotherType x) => x.ToString());
+identifier.Identify((AThirdType x) => x.IdentifyingObject);
+
+XmlTools.WriteWith(identifier).WriteTo(myObjects, "MyFile.xml");
+```
+
 ## Contextual objects
 
 XMachine also supports reading and writing with references to _contextual objects_, objects that exist in memory rather than in the XML document. You can provide contextual objects to `XReader` and `XWriter` before any read or write operation.
