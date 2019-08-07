@@ -42,4 +42,4 @@ The rest of the functionality of `XType<T>` is handled by its components. These 
 
 The `XReader` object represents a single XML read operation, and `XWriter` represents a single XML write operation. A read option would be something like a call to `XmlTools.Read("MyFile.xml")`. Behind this static method, the file contents are read as XML, the global `XDomain` object is asked to generate a new `XReader`, and the `XReader` deserializes the XML into objects via method calls to `XDomain` and various components.
 
-Extension methods exist for all the default functionality of `XWriter` and `XReader`, so most users will never have to interact with these objects directly.
+Extension methods on `XDomain` and `XmlTools` exist for all the default functionality of `XWriter` and `XReader`, so most users will never have to interact with these objects directly.
