@@ -123,7 +123,7 @@ protected override void OnBuild(XType<Shelf> xType, IXReadOperation reader,
 
 ## Other components
 
-An `XTexter<T>` or `XBuilder<T>` is expected to perform the full task of serialization for an object of type `T`. When you register an `XTexter<T>` or `XBuilder<T>` through one of the provided extension methods, all other `XTypeComponent<T>` objects on that `XType<T>` will be disabled. If you don't want this, set the `leaveCompsEnabled` optional parameter to true.
+An `XTexter<T>` or `XBuilder<T>` is expected to perform the full task of serialization for an object of type `T`. When you register an `XTexter<T>` or `XBuilder<T>` through one of the provided extension methods, all other `XTypeComponent<T>` objects on that `XType<T>` will be disabled. If you want to prevent this, set the `leaveCompsEnabled` optional parameter to true.
 
 ```csharp
 XDomain.Global.Reflect<MyType>().Register(new XTexter<MyType>(
