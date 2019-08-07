@@ -85,7 +85,7 @@ Reading is more complex because of the possibility of backward and circular refe
 
 To help you program around that, `IXReadOperation` lets you schedule tasks for later completion. The following example illustrates this pattern.
 
-In the above example of `Shelf`, `Book` might be a reference type, meaning that a call to `IXReadOperation.Read` might not complete until the definition of the `Book` object is found later in the document. The way to deserialize a `Shelf` is something like this:
+In the above example of `Shelf`, `Book` might be a reference type, meaning that a call to `IXReadOperation.Read` might not complete until the definition of the `Book` object is found later in the document. The suggested way to deserialize a `Shelf` is as follows:
 
 ```csharp
 protected override void OnBuild(XType<Shelf> xType, IXReadOperation reader, 
