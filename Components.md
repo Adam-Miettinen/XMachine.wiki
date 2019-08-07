@@ -108,6 +108,4 @@ Examples of `XMachineComponent` include `XAutoCollections` and `XAutoProperties`
 
 `XIdentifiers` uses `OnCreateReader(XReader)` and `OnCreateWriter(XWriter)` to add `XReaderComponent` and `XWriterComponent` objects that handle the serialization of references.
 
-The `OnInspectType` method is called early, either when the component is registered with `XComponents.Register(XMachineComponent)` or when a new assembly is loaded into the application domain. If an assembly has the `[XMachineAssembly]` attribute, XMachine scans the public types defined in the assembly* and allows components to process them.
-
-\* Except for arrays, generic parameters, constructed generic types, COM/interop types, and types that have the `[XIgnore]` attribute.
+The `OnInspectType` method is called early, either when the component is registered with `XComponents.Register(XMachineComponent)` or when a new assembly is loaded into the application domain. If an assembly has the `[XMachineAssembly]` attribute, XMachine scans the public types defined in the assembly and allows components to process them.
