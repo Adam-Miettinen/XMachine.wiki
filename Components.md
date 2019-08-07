@@ -41,7 +41,7 @@ public abstract class XTypeComponent<T> : IXComponent
 
 The `OnRead` methods are called early in a read operation. These methods are used by `XTexter<T>` (see [Custom Serialization](Custom-Serialization)) to read the object directly from string data. If `OnRead` returns true, the `out` parameter is taken as the deserialized result and no further processing on that XML is performed.
 
-The `OnBuild` method is called after `OnRead` and includes an additional argument: an instance of `ObjectBuilder<T>`. This object wraps the deserialized object in its `Object` property, and allows components to add tasks through `AddTask(Func<bool>)` that must be finished before the object is considered finished. A task (which is a delegate of type `Func<bool>` is finished when it returns true.
+The `OnBuild` method is called after `OnRead` and includes an additional argument: an instance of `ObjectBuilder<T>`. This object wraps the deserialized object in its `Object` property.
 
 The `OnWrite` methods are straightforward: they are called when the user or another component has asked that an object be written to an element or attribute.
 
@@ -62,13 +62,13 @@ public abstract class XReaderComponent : IXComponent
 }
 ```
 
-The `OnRead` methods are called early in the process of reading from an `XElement` or `XAttribute`, before any `XTypeComponent<T>` methods are called. If an `OnRead` method returns true, the out parameter is added to the `XReader`'s queue of tasks and all further processing of the current XML object stops.
+The `OnRead` methods are called early in the process of reading from an `XElement` or `XAttribute`, before any `XTypeComponent<T>` methods are called. If an `OnRead` method returns true, all further processing of the current XML object stops.
 
 The `OnSubmit` method is called whenever an object is submitted to the `XReader`. This happens when you submit contextual objects and when objects read from XML are constructed.
 
 ## XWriterComponent
 
-The `XWriterComponent` is very similar to `XReaderComponent`. Its `OnWrite` methods will be called early on in the writing process, and its `OnSubmit` method will be called when a contextual object is submitted or after an object has been written to XML. 
+`XWriterComponent` is similar to `XReaderComponent`. Its `OnWrite` methods will be called early on in the writing process, and its `OnSubmit` method will be called when a contextual object is submitted or after an object has been written to XML. 
 
 ```csharp
 public abstract class XWriterComponent : IXComponent
@@ -85,7 +85,7 @@ public abstract class XWriterComponent : IXComponent
 
 ## XMachineComponent
 
-The `XMachineComponent` class is registered statically and affects all `XMachine` code. It is mainly useful to automatically register other components.
+The `XMachineComponent` class is registered statically and affects all `XMachine` code. It can be used to automatically register other components.
 
 ```csharp
 public abstract class XMachineComponent : IXComponent
@@ -106,7 +106,7 @@ public abstract class XMachineComponent : IXComponent
 
 Examples of `XMachineComponent` include `XAutoCollections` and `XAutoProperties`, which use `OnCreateXType<T>(XType<T>)` to add `XTypeComponent<T>` objects that handle reading and writing [collection items](Collections) and [object properties](Properties).
 
-Another example is `XIdentifiers`, which uses `OnCreateReader(XReader)` and `OnCreateWriter(XWriter)` to add `XReaderComponent` and `XWriterComponent` objects that handle the serialization of references.
+`XIdentifiers` uses `OnCreateReader(XReader)` and `OnCreateWriter(XWriter)` to add `XReaderComponent` and `XWriterComponent` objects that handle the serialization of references.
 
 The `OnInspectType` method is called early, either when the component is registered with `XComponents.Register(XMachineComponent)` or when a new assembly is loaded into the application domain. If an assembly has the `[XMachineAssembly]` attribute, XMachine scans the public types defined in the assembly* and allows components to process them.
 
