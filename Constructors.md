@@ -40,7 +40,7 @@ public class Account
 }
 ```
 
-You can manually instruct XMachine to use a parameterized constructor through the `ConstructWith` methods on the `XProperties<T>` component. This lets you use properties that were not automatically assigned when the type was reflected, such as fields or inaccessible properties. For example, if the `Account.Name` property were readonly, you would write:
+You can manually instruct XMachine to use a parameterized constructor through the `ConstructWith` methods on the `XProperties<T>` component. This lets you use properties that are not automatically recognized, such as readonly properties. For example, if the `Account.Name` property were readonly, you would write:
 
 ```csharp
 public class Account
