@@ -1,8 +1,8 @@
 XMachine automatically supports serialization and deserialization for a variety of types that implement `IEnumerable`. The supported collection types are:
 
 * Arrays of any rank, including jagged arrays and arrays with non-zero lower bounds.
-* Implementations of `IDictionary<TKey, TValue>` with WAI `ContainsKey`, `Add` and indexer `set` accessor.
-* Implementations of `IDictionary` with WAI `Contains`, `Add` and indexer `set` accessor.
+* Implementations of `IDictionary<TKey, TValue>` with WAI `ContainsKey`, `Add` and `this[TKey key]` set accessor.
+* Implementations of `IDictionary` with WAI `Contains`, `Add` and `this[object key]` set accessor.
 * Implementations of `ICollection<T>` with WAI `Add`.
 * Implementations of `IList` with WAI `Add`.
 * `Queue<T>`
