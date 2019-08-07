@@ -77,7 +77,7 @@ If you have several `XIdentifier` instances you want to pass to an `XReader` or 
 
 ```csharp
 XCompositeIdentifier identifier = new XCompositeIdentifier();
-identiifer.Identify((MyType x) => x.Id);
+identifier.Identify((MyType x) => x.Id);
 identifier.Identify((AnotherType x) => x.ToString());
 identifier.Identify((AThirdType x) => x.IdentifyingObject);
 
