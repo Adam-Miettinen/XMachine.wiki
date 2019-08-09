@@ -8,12 +8,8 @@ And to read that object back into memory:
 
 ```csharp
 MyType obj = XmlTools.ReadFrom<MyType>("MyFile.xml");
-```
-
-You don't need to provide the generic argument; doing so just performs a cast. This also works:
-
-```csharp
-MyType obj = (MyType)XmlTools.ReadFrom("MyFile.xml");
+// Or:
+MyType obj = XmlTools.ReadFrom("MyFile.xml") as MyType;
 ```
 
 You can read and write collections of objects as the child elements of a file's root element with:
