@@ -2,7 +2,7 @@ XMachine will automatically select a constructor to use when deserializing objec
 
 ## Constructor access
 
-Non-public constructors are disabled by default. You can enable non-public constructors in two ways. First, if you are writing an assembly tagged with `XMachineAssemblyAttribute`, you can use the `ConstructorAccess` attribute property to set a minimum constructor access level. For example, to allow internal and protected internal constructors:
+Non-public constructors are disabled by default. You can enable them in two ways. First, if you are writing an assembly tagged with `XMachineAssemblyAttribute`, you can use the `ConstructorAccess` attribute property to set a minimum constructor access level. For example, to allow internal and protected internal constructors:
 
 ```csharp
 [assembly: XMachineAssembly(ConstructorAccess = ConstructorAccess.Internal)]
@@ -28,7 +28,7 @@ XDomain.Global.Reflect<MyType>().Constructor(() =>
 
 If XMachine cannot find an accessible parameterless constructor, it will attempt to find an accessible parameterized constructor, matching the parameters of the constructor by name and type to the object's serializable properties.
 
-For example, the following class's constructor would be automatically recognized. (Note that the matching of parameter and property names ignores case.)
+For example, the following class's constructor would be automatically recognized.
 
 ```csharp
 public class Account
@@ -40,17 +40,9 @@ public class Account
 }
 ```
 
-You can manually instruct XMachine to use a parameterized constructor through the `ConstructWith` methods on the `XProperties<T>` component. This lets you use properties that are not automatically recognized, such as readonly properties. For example, if the `Account.Name` property were readonly, you would write:
+Note that the matching of parameter and property names ignores case. XMachine will also use properties with less-accessible set methods than it normally would when looking for properties. If the `Name` property above were readonly, the constructor would still be automatically recognized.
 
-```csharp
-public class Account
-{
-    public Account(string name) => Name = name;
-
-    public string Name { get; }
-    public double Balance { get; set; }
-}
-```
+You can manually instruct XMachine to use a parameterized constructor through the `ConstructWith` methods on the `XProperties<T>` component. This lets you use custom properties in constructors (such as properties that represent fields). If the `Name` property above were a field, you would write:
 
 ```csharp
 XType<Account> xType = XDomain.Global.Reflect<Account>();
