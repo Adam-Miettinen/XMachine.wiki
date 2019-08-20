@@ -32,10 +32,10 @@ The `XmlTools` methods ensure that the objects you write will be culture/style i
 public abstract class XBuilder<T>
 {
     protected abstract void OnBuild(XType<T> xType, IXReadOperation reader, 
-        XElement element, ObjectBuilder<T> objectBuilder, object args);
+        XElement element, ObjectBuilder<T> objectBuilder, XObjectArgs args);
 
     protected abstract bool OnWrite(XType<T> xType, IXWriteOperation writer, 
-        T obj, XElement element, object args);
+        T obj, XElement element, XObjectArgs args);
 }
 ```
 
@@ -59,13 +59,13 @@ public class Shelf : IEnumerable<Book>
 public class ShelfBuilder : XBuilder<Shelf>
 {
     protected override void OnBuild(XType<Shelf> xType, IXReadOperation reader, 
-        XElement element, ObjectBuilder<Shelf> objectBuilder, object args)
+        XElement element, ObjectBuilder<Shelf> objectBuilder, XObjectArgs args)
     {
         // (Read a Shelf from XML)
     }
 
     protected override bool OnWrite(XType<Shelf> xType, IXWriteOperation writer, 
-        Shelf obj, XElement element, object args)
+        Shelf obj, XElement element, XObjectArgs args)
     {
         foreach (Book book in obj)
         {
@@ -89,7 +89,7 @@ In the above example of `Shelf`, `Book` might be a reference type, meaning that 
 
 ```csharp
 protected override void OnBuild(XType<Shelf> xType, IXReadOperation reader, 
-    XElement element, ObjectBuilder<Shelf> objectBuilder, object args)
+    XElement element, ObjectBuilder<Shelf> objectBuilder, XObjectArgs args)
 {
     // Set up to read books
     IEnumerable<XElement> bookElements = element.Elements();
