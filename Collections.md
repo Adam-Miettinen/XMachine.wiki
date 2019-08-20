@@ -114,9 +114,3 @@ The types `System.Collections.Generic.KeyValuePair<TKey, TValue>` and `System.Co
 XComponents.Component<XAutoCollections>().KeyName = "MyDictionaryKeyName";
 XComponents.Component<XAutoCollections>().ValueName = "MyDictionaryValueName";
 ```
-
-### Special collection properties
-
-For commonly-used collections, XMachine supports serialization with some of their special readonly properties.
-
-* `Dictionary<TKey, TValue>` may be serialized with its `Comparer` property as long as the `Comparer` is a publicly visible type.
