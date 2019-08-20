@@ -30,7 +30,7 @@ public class Program
         new Program().Run();
     }
 
-    protected void OnProgramClosing(EventArgs args) =>
+    protected void OnClosing(EventArgs args) =>
          XmlTools.WriteTo(Settings, "Settings.xml");
 }
 ```
