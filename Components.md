@@ -16,13 +16,15 @@ public abstract class XTypeComponent<T> : IXComponent
 
     protected virtual void OnInitialized() {}
 
-    protected virtual bool OnRead(IXReadOperation reader, XElement element, out T result)
+    protected virtual bool OnRead(IXReadOperation reader, XElement element, 
+        out T result)
     {
         result = default;
         return false;
     }
 
-    protected virtual bool OnRead( IXReadOperation reader, XAttribute attribute, out T result)
+    protected virtual bool OnRead( IXReadOperation reader, XAttribute attribute, 
+        out T result)
     {
         result = default;
         return false;
