@@ -12,30 +12,30 @@ An `XTypeComponent<T>` performs special read/write tasks for objects of type `T`
 ```csharp
 public abstract class XTypeComponent<T> : IXComponent
 {
-    protected virtual void OnInitialized(XType<T> xType) {}
+    protected readonly XType<T> XType;
 
-    protected virtual bool OnRead(XType<T> xType, IXReadOperation reader, 
-        XElement element, out T result)
+    protected virtual void OnInitialized() {}
+
+    protected virtual bool OnRead(IXReadOperation reader, XElement element, out T result)
     {
         result = default;
         return false;
     }
 
-    protected virtual bool OnRead(XType<T> xType, IXReadOperation reader, 
-        XAttribute attribute, out T result)
+    protected virtual bool OnRead( IXReadOperation reader, XAttribute attribute, out T result)
     {
         result = default;
         return false;
     }
 
-    protected virtual void OnBuild(XType<T> xType, IXReadOperation reader, 
-        XElement element, ObjectBuilder<T> objectBuilder) {}
+    protected virtual void OnBuild(IXReadOperation reader, XElement element, 
+        ObjectBuilder<T> objectBuilder) {}
 
-    protected virtual bool OnWrite(XType<T> xType, IXWriteOperation writer, 
-        T obj, XElement element) => false;
+    protected virtual bool OnWrite(XType<T> xType, IXWriteOperation writer, T obj, 
+        XElement element) => false;
 
-    protected virtual bool OnWrite(XType<T> xType, IXWriteOperation writer, 
-        T obj, XAttribute attribute) => false;
+    protected virtual bool OnWrite(XType<T> xType, IXWriteOperation writer, T obj, 
+        XAttribute attribute) => false;
 }
 ```
 
