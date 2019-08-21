@@ -39,7 +39,7 @@ public static void GlobalDomainRule(XDomain domain)
 
 A method with the signature of `public static void MyTypeRule(XType<MyType> xType)` can be tagged with the `[XTypeRule]` attribute. The method will then be invoked whenever a matching `XType<T>` object is created.
 
-The `[XTypeRule]` attribute supports methods with generic signatures, which makes it quite powerful. By specifying a generic method, you can apply the same customizations to both a type and all of its subtypes. For example, if you had a class `Book` for which several subclasses existed, you could write:
+The `[XTypeRule]` attribute supports methods with generic signatures, which makes it quite powerful. By specifying a generic method, you can apply the same customizations to a type and all of its subtypes. For example, if you had a class `Book` for which several subclasses existed, you could write:
 
 ```csharp
 public class Book
