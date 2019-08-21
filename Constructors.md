@@ -40,14 +40,15 @@ public class Account
 }
 ```
 
-Note that the matching of parameter and property names ignores case. XMachine will also use properties with less-accessible set methods than it normally would when looking for properties. If the `Name` property above were readonly, the constructor would still be automatically recognized.
+Note that the matching of parameter and property names ignores case. XMachine will also use properties with less-accessible set methods than it normally would when looking for properties. If the `Name` property above were `private set` or readonly, both the property and the constructor would still be recognized.
 
-You can manually instruct XMachine to use a parameterized constructor through the `ConstructWith` methods on the `XProperties<T>` component. This lets you use custom properties in constructors (such as properties that represent fields). If the `Name` property above were a field, you would write:
+You can manually instruct XMachine to use a parameterized constructor through the `ConstructWith` methods on the `XProperties<T>` component. This lets you use custom properties as constructor arguments. For example, if the `Name` property above were a field (and therefore not automatically recognized by the serializer), you would write:
 
 ```csharp
-XType<Account> xType = XDomain.Global.Reflect<Account>();
-xType.ConstructWith(xType.AddProperty(x => x.Name));
+XDomain.Global.Reflect<Account>().ConstructWith(x => x.Name);
 ```
+
+And the `Name` field would automatically be added as both a property and an argument for the constructor.
 
 ### Warning: circular references
 
