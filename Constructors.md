@@ -24,6 +24,13 @@ XDomain.Global.Reflect<MyType>().Constructor(() =>
     new MyType("aGlobalArgument", 42));
 ```
 
+This can be useful for types that are instantiated with static factory methods instead of public constructors.
+
+```csharp
+XDomain.Global.Reflect<MyType>().Constructor(() =>
+    MyTypeFactory.GetNewMyType());
+```
+
 ## Parameterized constructors
 
 If XMachine cannot find an accessible parameterless constructor, it will attempt to find an accessible parameterized constructor, matching the parameters of the constructor by name and type to the object's serializable properties.
