@@ -19,21 +19,19 @@ public class Program
 
 ## XDomainRule
 
-Methods with a signature of `public static void DomainRule(XDomain domain)` can be tagged with the `[XDomainRule]` attribute. They will be invoked any time an `XDomain` instance is created. These methods are a good opportunity to customize types you intend to serialize.
+Methods with a signature of `public static void DomainRule(XDomain domain)` can be tagged with the `[XDomainRule]` attribute. They will be invoked any time an `XDomain` instance is created. The `XDomain` object gives you access to an `XNamer` (see [Names](Names)) and to `XType<T>`s.
 
 ```csharp
-[assembly: XMachineAssembly]
-
-public class Program
+[XDomainRule]
+public static void GlobalDomainRule(XDomain domain)
 {
-    [XDomainRule]
-    public static void GlobalDomainRule(XDomain domain)
-    {
-        XType<MyType> myType = domain.Reflect<MyType>();
-        XProperty<MyType, string> ppty = myType.AddProperty(x => x.ReadOnlyStringProperty);
-        ppty.WriteAsAttribute();
-        myType.ConstructWith(ppty);
-    }
+    domain.Namer[typeof(MyType)] = "SpecialNameForMyType";
+
+    XType<MyType> myType = domain.Reflect<MyType>();
+    XProperty<MyType, string> ppty = 
+        myType.AddProperty(x => x.ReadOnlyStringProperty);
+    ppty.WriteAsAttribute();
+    myType.ConstructWith(ppty);
 }
 ```
 
@@ -41,7 +39,7 @@ public class Program
 
 A method with the signature of `public static void MyTypeRule(XType<MyType> xType)` can be tagged with the `[XTypeRule]` attribute. The method will then be invoked whenever a matching `XType<T>` object is created.
 
-The `[XTypeRule]` attribute is quite powerful, because it supports generic signatures, which lets you use a single method to apply the same customizations to all types that match some type constraints. For example, if you had a class `Book` for which several subclasses existed, you could write:
+The `[XTypeRule]` attribute supports methods with generic signatures, which makes it quite powerful. By specifying a generic method, you can apply the same customizations to both a type and all of its subtypes. For example, if you had a class `Book` for which several subclasses existed, you could write:
 
 ```csharp
 public class Book
@@ -59,7 +57,7 @@ public sealed class PictureBook : Book
 
 ```csharp
 [XTypeRule]
-public static void BookRule(XType<T> xType) where T : Book
+public static void BookRule<T>(XType<T> xType) where T : Book
 {
     // Don't write LastCheckout to XML if it was more than a year ago
     TimeSpan year = TimeSpan.FromDays(365);
