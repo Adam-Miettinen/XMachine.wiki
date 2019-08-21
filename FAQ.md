@@ -1,0 +1,1 @@
+Have a question? Post it in [Issues](https://github.com/Adam-Miettinen/XMachine/issues). Frequently-asked questions will go here.
